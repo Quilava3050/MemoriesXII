@@ -1029,6 +1029,16 @@
       const loadUploadedGalleryItems = async () => {
         if (window.location.protocol === 'file:') return;
         const categories = new Set(['cewe', 'cowo', 'together', 'video', 'bonus', 'bromo', 'random', 'sigma']);
+        const categoryLabels = {
+          cewe: 'Poto Cewe',
+          cowo: 'Poto Cowo',
+          together: 'Together',
+          video: 'Video',
+          bonus: 'Bonus',
+          bromo: 'Bromo',
+          random: 'Random',
+          sigma: 'Sigma Human'
+        };
         const response = await fetch('./gallery.json', { cache: 'no-store' });
         if (!response.ok) throw new Error(`gallery.json gagal dimuat (${response.status}).`);
         const uploads = await response.json();
@@ -1046,8 +1056,12 @@
           if ((upload.category === 'video') !== isVideo) return;
 
           const item = document.createElement('div');
-          item.className = isVideo ? 'item video-item' : 'item';
+          item.className = isVideo
+            ? 'item uploaded-gallery-item video-item'
+            : 'item uploaded-gallery-item';
           item.dataset.category = upload.category;
+          const mediaFrame = document.createElement('div');
+          mediaFrame.className = 'uploaded-gallery-media';
 
           if (isVideo) {
             const video = document.createElement('video');
@@ -1056,28 +1070,26 @@
             video.playsInline = true;
             video.controls = true;
             video.poster = 'Video/video-poster.svg';
-            video.setAttribute('aria-label', upload.caption || 'Video kenangan');
+            video.setAttribute('aria-label', categoryLabels[upload.category]);
             const source = document.createElement('source');
             source.src = upload.path;
             source.type = upload.path.endsWith('.webm') ? 'video/webm' : 'video/mp4';
             video.appendChild(source);
-            item.appendChild(video);
-            attachVideoErrorHandling(video);
+            mediaFrame.appendChild(video);
           } else {
             const image = document.createElement('img');
             image.loading = 'lazy';
             image.decoding = 'async';
             image.src = upload.path;
-            image.alt = upload.caption || `Foto ${upload.category}`;
-            item.appendChild(image);
+            image.alt = categoryLabels[upload.category];
+            mediaFrame.appendChild(image);
           }
 
-          if (typeof upload.caption === 'string' && upload.caption.trim()) {
-            const caption = document.createElement('span');
-            caption.className = 'gallery-caption';
-            caption.textContent = upload.caption.slice(0, 120);
-            item.appendChild(caption);
-          }
+          const category = document.createElement('span');
+          category.className = 'gallery-category';
+          category.textContent = categoryLabels[upload.category];
+          item.append(mediaFrame, category);
+          if (isVideo) attachVideoErrorHandling(mediaFrame.querySelector('.gallery-video'));
           gallery.appendChild(item);
         });
       };
@@ -1110,7 +1122,7 @@
 
     async function handleUpload(event) {
       event.preventDefault();
-      alert('Upload melalui website belum tersedia. Kirim/reply media ke bot WhatsApp dengan .uptoforces <kategori> [caption].');
+      alert('Upload melalui website belum tersedia. Kirim/reply media ke bot WhatsApp dengan .uptoforces, lalu pilih kategori.');
       hideUploadForm();
     }
 
