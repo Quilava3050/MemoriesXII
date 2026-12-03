@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google" content="notranslate" />
-  <title>⚡Memories Forces Class XII-IPA⚡</title>
+  <title>Memories Forces Class XII-IPA</title>
   <script>
     (() => {
       const root = document.documentElement;
@@ -815,6 +815,7 @@
   </div>
 
   <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau galeri" aria-hidden="true">
+    <div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop" aria-hidden="true"></div>
     <button class="gallery-lightbox-close" type="button" aria-label="Tutup media">&times;</button>
     <div class="gallery-lightbox-content" id="galleryLightboxContent"></div>
     <div class="gallery-lightbox-actions">
@@ -1010,6 +1011,7 @@
       const gallery = document.querySelector('.gallery');
       const lightbox = document.getElementById('galleryLightbox');
       const lightboxContent = document.getElementById('galleryLightboxContent');
+      const lightboxBackdrop = document.getElementById('galleryLightboxBackdrop');
       const previousButton = document.getElementById('galleryPrevious');
       const nextButton = document.getElementById('galleryNext');
       const counter = document.getElementById('galleryCounter');
@@ -1029,6 +1031,15 @@
           video.load();
         }
         lightboxContent.replaceChildren();
+        lightboxBackdrop.replaceChildren();
+      };
+      const setLightboxBackdrop = source => {
+        lightboxBackdrop.replaceChildren();
+        if (!source) return;
+        const image = document.createElement('img');
+        image.src = source;
+        image.alt = '';
+        lightboxBackdrop.appendChild(image);
       };
       const closeLightbox = () => {
         clearLightboxMedia();
@@ -1045,6 +1056,10 @@
         const media = item.querySelector('img, video');
         if (!media) return;
         clearLightboxMedia();
+        const backdropSource = media instanceof HTMLVideoElement
+          ? media.poster || ''
+          : getMediaSource(media);
+        setLightboxBackdrop(backdropSource);
         if (media instanceof HTMLVideoElement) {
           const video = document.createElement('video');
           video.controls = true;
@@ -1147,12 +1162,64 @@
 
       let activeFilter = null;
 
+      const prepareVideoPreview = video => {
+        if (video.dataset.previewRequested) return;
+        video.dataset.previewRequested = 'true';
+        video.preload = 'metadata';
+        video.addEventListener('loadedmetadata', () => {
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            try {
+              video.currentTime = Math.min(0.25, video.duration / 3);
+            } catch (error) {
+              console.warn('[GALLERY] Gagal mencari frame preview video:', error);
+            }
+          }
+        }, { once: true });
+
+        const capturePreview = () => {
+          if (video.dataset.previewReady || !video.videoWidth || !video.videoHeight) return;
+          const canvas = document.createElement('canvas');
+          canvas.width = 320;
+          canvas.height = Math.round(320 * video.videoHeight / video.videoWidth);
+          try {
+            const context = canvas.getContext('2d');
+            if (!context) throw new Error('Canvas tidak tersedia.');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            video.poster = canvas.toDataURL('image/jpeg', 0.72);
+            video.dataset.previewReady = 'true';
+            const activeItem = viewerItems[currentViewerIndex];
+            if (lightbox.classList.contains('show') && activeItem?.querySelector('video') === video) {
+              setLightboxBackdrop(video.poster);
+            }
+          } catch (error) {
+            console.warn('[GALLERY] Gagal membuat preview video:', error);
+          }
+        };
+        video.addEventListener('loadeddata', capturePreview, { once: true });
+        video.addEventListener('seeked', capturePreview, { once: true });
+        video.load();
+      };
+      const videoPreviewObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            prepareVideoPreview(entry.target);
+            videoPreviewObserver.unobserve(entry.target);
+          });
+        }, { rootMargin: '160px' })
+        : null;
+
       const applyGalleryFilter = () => {
         gallery.querySelectorAll('.item').forEach(item => {
           const matches = activeFilter === null
             ? item.dataset.category === 'all'
             : activeFilter === 'all' || item.dataset.category === activeFilter;
           item.classList.toggle('show', matches);
+          const video = item.querySelector('video');
+          if (matches && video && !video.dataset.previewRequested) {
+            if (videoPreviewObserver) videoPreviewObserver.observe(video);
+            else prepareVideoPreview(video);
+          }
         });
       };
 
