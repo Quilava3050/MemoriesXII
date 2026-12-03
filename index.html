@@ -307,17 +307,17 @@
       </div>
       <!-- Video -->
       <div class="item video-item" data-category="video">
-        <video class="gallery-video" preload="none" playsinline controls poster="Video/video-poster.svg" aria-label="Video kenangan 1">
+        <video class="gallery-video" preload="none" playsinline controls aria-label="Video kenangan 1">
           <source src="Video/VID-20250609-WA0097.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="item video-item" data-category="video">
-        <video class="gallery-video" preload="none" playsinline controls poster="Video/video-poster.svg" aria-label="Video kenangan 2">
+        <video class="gallery-video" preload="none" playsinline controls aria-label="Video kenangan 2">
           <source src="Video/VID-20250610-WA0200.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="item video-item" data-category="video">
-        <video class="gallery-video" preload="none" playsinline controls poster="Video/video-poster.svg" aria-label="Video kenangan 3">
+        <video class="gallery-video" preload="none" playsinline controls aria-label="Video kenangan 3">
           <source src="Video/VID-20250610-WA0201.mp4" type="video/mp4" />
         </video>
       </div>
@@ -1069,7 +1069,6 @@
             video.preload = 'none';
             video.playsInline = true;
             video.controls = true;
-            video.poster = 'Video/video-poster.svg';
             video.setAttribute('aria-label', categoryLabels[upload.category]);
             const source = document.createElement('source');
             source.src = upload.path;
