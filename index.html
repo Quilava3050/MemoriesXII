@@ -5,1390 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google" content="notranslate" />
   <title>⚡Memories Forces Class XII-IPA⚡</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const startedAt = performance.now();
+      let dismissed = false;
+      root.classList.add('intro-active');
+
+      const dismissIntro = () => {
+        if (dismissed) return;
+        dismissed = true;
+        root.classList.add('intro-dismissed');
+        window.setTimeout(() => root.classList.remove('intro-active'), 450);
+      };
+
+      window.addEventListener('load', () => {
+        window.setTimeout(dismissIntro, Math.max(0, 1200 - (performance.now() - startedAt)));
+      }, { once: true });
+      window.setTimeout(dismissIntro, 3000);
+    })();
+  </script>
   <link rel="icon" type="image/png" href="https://files.catbox.moe/3xwob6.png" />
   <meta property="og:image" content="https://https://files.catbox.moe/3xwob6.png" />
+  <link rel="preconnect" href="https://files.catbox.moe" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-  /* Sidebar styles */
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 250px;
-    background: var(--bg-dark);
-    color: var(--text-dark);
-    z-index: 1001;
-    padding-top: 60px;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-  }
+  <link rel="stylesheet" href="styles.css" />
 
-  .sidebar-header {
-    width: 100%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 500;
-    padding: 0.8rem 0.5rem;
-    text-align: center;
-  }
-
-  .sidebar-menu {
-    list-style: none;
-    padding: 0 1rem;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .sidebar-menu li a {
-    color: var(--text-dark);
-    text-decoration: none;
-    font-size: 0.95rem;
-    padding: 0.6rem 0.8rem;
-    display: block;
-  }
-
-  .sidebar-menu li a:hover {
-    color: var(--accent);
-  }
-
-  .sidebar-toggle {
-    display: none;
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    width: 40px;
-    height: 40px;
-    background: transparent;
-    border: none;
-    z-index: 1100;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    gap: 5px;
-    padding: 8px 0;
-  }
-
-  .sidebar-toggle span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--accent);
-    border-radius: 2px;
-    margin: 2px 0;
-    transition: all 0.3s ease;
-  }
-
-  .sidebar-toggle:hover span {
-    background: #fff;
-  }
-
-  .sidebar-toggle.active span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .sidebar-toggle.active span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .sidebar-toggle.active span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  @media (max-width: 900px) {
-    .sidebar {
-      width: 180px;
-      padding-top: 50px;
-      left: -180px;
-    }
-    
-    .sidebar.active {
-      left: 0;
-    }
-
-    .main-content, 
-    header,
-    .members-section,
-    .credits {
-      margin-left: 0;
-      width: 100%;
-    }
-
-    .sidebar-toggle {
-      display: flex;
-    }
-
-    header {
-      padding-left: 60px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .sidebar {
-      width: 160px;
-      padding-top: 45px;
-    }
-
-    .sidebar-toggle {
-      top: 8px;
-      left: 8px;
-      width: 36px;
-      height: 36px;
-    }
-
-    .sidebar-toggle span {
-      width: 20px;
-    }
-
-    .sidebar-header {
-      font-size: 1rem;
-      padding: 0.6rem 0.4rem;
-    }
-
-    .sidebar-menu li a {
-      font-size: 0.9rem;
-      padding: 0.5rem 0.6rem;
-    }
-
-    header {
-      padding-left: 52px;
-    }
-  }
-
-  @media (max-width: 360px) {
-    .sidebar-toggle {
-      top: 6px;
-      left: 6px;
-      width: 32px;
-      height: 32px;
-      padding: 6px 0;
-    }
-
-    .sidebar-toggle span {
-      width: 18px;
-      height: 2px;
-    }
-
-    header {
-      padding-left: 44px;
-    }
-  }
-
-  .main-content {
-    margin-left: 250px;
-    margin-top: 80px;
-    transition: margin-left 0.3s;
-    width: calc(100% - 250px);
-    min-height: calc(100vh - 80px);
-    box-sizing: border-box;
-    padding: 0 2rem;
-  }
-
-  .members-section {
-    padding: 4rem 2rem;
-    background: rgba(20, 20, 35, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    position: relative;
-    margin: 2rem 0;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .gallery-section {
-    width: 100%;
-    padding: 4rem 2rem;
-    margin: 0 auto;
-    box-sizing: border-box;
-    background: rgba(20, 20, 35, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin: 2rem auto 0;
-    width: 100%;
-    max-width: 1400px;
-    box-sizing: border-box;
-  }
-
-  .gallery .item {
-    position: relative;
-    cursor: pointer;
-    aspect-ratio: 1/1;
-    overflow: hidden;
-    border-radius: 8px;
-    background: rgba(30, 30, 46, 0.1);
-    transition: all 0.3s ease;
-    width: 100%;
-    height: 100%;
-  }
-
-  .gallery img,
-  .gallery video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: none;
-    transition: transform 0.3s ease;
-    display: block;
-  }
-
-  @media (max-width: 1200px) {
-    .gallery {
-      gap: 0.8rem;
-      padding: 0 1rem;
-    }
-  }
-
-  @media (max-width: 900px) {
-    .gallery {
-      gap: 0.6rem;
-      padding: 0 0.8rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .gallery-section {
-      padding: 2rem 0.5rem;
-    }
-
-    .gallery {
-      gap: 0.3rem;
-      padding: 0 0.3rem;
-      margin: 1rem auto 0;
-    }
-    
-    .gallery .item {
-      border-radius: 6px;
-    }
-  }
-
-  @media (max-width: 360px) {
-    .gallery {
-      gap: 0.2rem;
-      padding: 0 0.2rem;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .sidebar {
-      left: -200px;
-      width: 180px;
-      box-shadow: 2px 0 16px rgba(0,0,0,0.15);
-      padding-top: 52px;
-    }
-    .sidebar.active {
-      left: 0;
-    }
-    header, 
-    .main-content,
-    .members-section,
-    .gallery-section,
-    .credits {
-      margin-left: 0;
-      width: 100%;
-    }
-  }
-
-  /* iPad and Tablet specific styles */
-  @media only screen 
-  and (min-device-width: 768px) 
-  and (max-device-width: 1024px) {
-    .sidebar {
-      width: 200px;
-    }
-
-    .main-content,
-    header,
-    .credits {
-      margin-left: 200px;
-      width: calc(100% - 200px);
-    }
-
-    .gallery {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.8rem;
-      padding: 0 1rem;
-    }
-
-    .gallery .item {
-      aspect-ratio: 1/1;
-    }
-
-    .home-content {
-      gap: 2rem;
-      padding: 0 1rem;
-    }
-
-    .home-text h1 {
-      font-size: 1.8rem;
-    }
-
-    .home-text p {
-      font-size: 1rem;
-    }
-
-    .profile-image {
-      width: 250px;
-      height: 250px;
-    }
-
-    .members-section {
-      padding: 3rem 1rem;
-    }
-
-    .members-scroll-container {
-      padding: 0 1rem;
-    }
-
-    .member-item {
-      flex: 0 0 180px;
-    }
-
-    .member-image {
-      width: 160px;
-      height: 160px;
-    }
-  }
-
-  /* iPad Pro specific styles */
-  @media only screen 
-  and (min-device-width: 1024px) 
-  and (max-device-width: 1366px) {
-    .sidebar {
-      width: 220px;
-    }
-
-    .main-content,
-    header,
-    .credits {
-      margin-left: 220px;
-      width: calc(100% - 220px);
-    }
-
-    .gallery {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      padding: 0 1.5rem;
-    }
-
-    .home-content {
-      gap: 3rem;
-      padding: 0 1.5rem;
-    }
-
-    .profile-image {
-      width: 280px;
-      height: 280px;
-    }
-  }
-
-  /* Fix for iPad in landscape mode */
-  @media only screen 
-  and (min-device-width: 768px) 
-  and (max-device-width: 1024px) 
-  and (orientation: landscape) {
-    .home-content {
-      flex-direction: row;
-      align-items: center;
-    }
-
-    .gallery {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .members-section {
-      padding: 2rem 1rem;
-    }
-  }
-
-  .gallery-filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    padding: 0 1rem;
-  }
-
-  .filter-btn {
-    padding: 0.5rem 1rem;
-    border: 2px solid var(--accent);
-    background: transparent;
-    color: var(--text-dark);
-    border-radius: 25px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
-  }
-
-  .filter-btn:hover {
-    background: var(--accent);
-    color: var(--bg-dark);
-  }
-
-  .filter-btn.active {
-    background: var(--accent);
-    color: var(--bg-dark);
-  }
-
-  .gallery .item {
-    display: none;
-    position: relative;
-    cursor: pointer;
-    aspect-ratio: 1/1;
-    overflow: hidden;
-    border-radius: 8px;
-    background: rgba(30, 30, 46, 0.1);
-    transition: all 0.3s ease;
-  }
-
-  .gallery .item.show {
-    display: block;
-  }
-
-  .gallery .item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-
-  .gallery .item:hover img {
-    transform: scale(1.05);
-  }
-
-  @media (max-width: 768px) {
-    .gallery-filters {
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .filter-btn {
-      padding: 0.4rem 0.8rem;
-      font-size: 0.8rem;
-    }
-  }
-
-  .upload-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    width: 100%;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .form-group label {
-    color: var(--text-dark);
-    font-size: 0.9rem;
-  }
-
-  .form-group input,
-  .form-group select {
-    padding: 0.8rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-dark);
-    font-family: inherit;
-  }
-
-  .form-buttons {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .form-buttons button {
-    flex: 1;
-    padding: 0.8rem;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .form-buttons button[type="submit"] {
-    background: var(--accent);
-    color: var(--bg-dark);
-  }
-
-  .form-buttons button[type="button"] {
-    background: transparent;
-    border: 1px solid var(--accent);
-    color: var(--text-dark);
-  }
-
-  .form-buttons button:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
-  }
-
-  .gallery .item.drive-video {
-    position: relative;
-    width: 100%;
-    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-    height: 0;
-    overflow: hidden;
-  }
-
-  .gallery .item.drive-video iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    border-radius: 8px;
-  }
-</style>
-<style>
-    :root {
-      --bg-light: #f4f4f9;
-      --bg-dark: #1e1e2e;
-      --text-light: #333;
-      --text-dark: #f1f1f1;
-      --accent: #7c98ab;
-    }
-
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      scrollbar-width: none;  /* Firefox */
-      -ms-overflow-style: none;  /* IE and Edge */
-      width: 100vw;
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body::-webkit-scrollbar {
-      display: none;  /* Chrome, Safari and Opera */
-    }
-
-    body {
-      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-dark);
-      position: relative;
-      overflow-x: hidden;
-      overflow-y: auto;
-      min-height: 100vh;
-      width: 100%;
-      text-rendering: optimizeLegibility;
-    }
-
-    * {
-      font-family: inherit;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    #bgCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: -1;
-      width: 100vw;
-      height: 100vh;
-    }
-
-    header {
-      background-color: var(--accent);
-      padding: 1.5rem 2rem;
-      text-align: center;
-      margin-left: 250px;
-      width: calc(100% - 250px);
-      box-sizing: border-box;
-      position: fixed;
-      top: 0;
-      right: 0;
-      z-index: 1000;
-      transition: margin-left 0.3s, width 0.3s;
-    }
-    
-    header h1 {
-      margin: 0;
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: white;
-      letter-spacing: 1px;
-    }
-
-    .theme-toggle, .music-player {
-      margin: 1rem;
-      text-align: center;
-    }
-
-    .music-player button, .music-player select {
-      padding: 0.5rem 1rem;
-      font-size: 1rem;
-      background-color: var(--accent);
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      margin: 0.25rem;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .music-player button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .music-player button:active {
-      transform: translateY(0);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .music-player button.active {
-      background-color: #45b7d1;
-      color: var(--bg-dark);
-    }
-
-    .music-player select {
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-      background-repeat: no-repeat;
-      background-position: right 0.7rem center;
-      background-size: 1em;
-      padding-right: 2.5rem;
-      min-width: 200px;
-      max-width: 90%;
-    }
-
-    .music-player select:hover {
-      background-color: #45b7d1;
-    }
-
-    .music-player select option {
-      background-color: var(--bg-dark);
-      color: var(--text-dark);
-      padding: 0.5rem;
-    }
-
-    .track-title {
-      text-align: center;
-      margin-bottom: 1rem;
-      font-weight: bold;
-    }
-
-    .container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      box-sizing: border-box;
-    }
-
-    .profile {
-      text-align: center;
-    }
-
-    .profile img {
-      width: 200px;
-      border-radius: 50%;
-      border: 5px solid var(--accent);
-    }
-
-    .gallery-title {
-      text-align: center;
-      margin: 2rem 0;
-      position: relative;
-    }
-
-    .home-section {
-      position: relative;
-      padding: 4rem 2rem;
-      background: rgba(30, 30, 46, 0.4);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 1;
-      margin: 2rem 0;
-      border-radius: 15px;
-      overflow: hidden;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    
-    .home-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(30, 30, 46, 0.2);
-      z-index: -1;
-    }
-
-    .home-content {
-      display: flex;
-      align-items: center;
-      gap: 4rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0;
-    }
-
-    .home-text {
-      flex: 1;
-    }
-
-    .home-text h1 {
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-      font-size: 2.2rem;
-    }
-
-    .home-text p {
-      margin-bottom: 1rem;
-      line-height: 1.6;
-      font-size: 1.1rem;
-    }
-
-    .home-image {
-      flex: 1;
-      text-align: center;
-      max-width: 100%;
-    }
-
-    .profile-image {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      aspect-ratio: 1/1;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 5px solid var(--accent);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      transition: transform 0.3s ease;
-    }
-
-    .profile-image:hover {
-      transform: scale(1.05);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    @media (max-width: 1200px) {
-      .profile-image {
-        max-width: 280px;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .home-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 2rem;
-      }
-      
-      .profile-image {
-        max-width: 250px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .home-content {
-        gap: 1.5rem;
-      }
-
-      .profile-image {
-        max-width: 200px;
-        border-width: 4px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .profile-image {
-        max-width: 180px;
-        border-width: 3px;
-      }
-    }
-
-    .gallery-title::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: -10px;
-      transform: translateX(-50%);
-      width: 50px;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    .gallery-title h2 {
-      font-size: 1.5rem;
-      margin: 0;
-      color: var(--accent);
-      font-weight: normal;
-      letter-spacing: 2px;
-    }
-
-    .gallery img,
-    .gallery video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: none;
-      transition: transform 0.3s ease;
-      display: block;
-    }
-
-    .gallery img:hover,
-    .gallery video:hover {
-      transform: scale(1.05);
-    }
-
-    @media (max-width: 768px) {
-      .gallery {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.5rem;
-        padding: 0 0.5rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .gallery {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.3rem;
-        padding: 0 0.3rem;
-      }
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.5);
-      justify-content: center;
-      align-items: center;
-      z-index: 999;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .modal.show {
-      display: flex;
-    }
-
-    .modal-content {
-      background: rgba(30, 30, 46, 0.4);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 2rem;
-      border-radius: 12px;
-      text-align: center;
-      max-width: 90%;
-      width: 400px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .social-options {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .social-option {
-      padding: 0.8rem 1.2rem;
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-dark);
-      cursor: pointer;
-      transition: all 0.3s;
-      font-family: inherit;
-    }
-
-    .social-option:hover, .social-option.active {
-      background: var(--accent);
-      color: var(--bg-dark);
-    }
-
-    .suggestion-form {
-      display: none;
-    }
-
-    .suggestion-form.show {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .modal-content h3 {
-      margin: 0 0 1.5rem 0;
-      color: var(--accent);
-      font-size: 1.5rem;
-      font-weight: normal;
-    }
-
-    .modal-content p {
-      margin: 0 0 1.5rem 0;
-      color: var(--text-dark);
-      line-height: 1.6;
-    }
-
-    .modal-content textarea {
-      width: 100%;
-      padding: 0.8rem;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-dark);
-      resize: vertical;
-      min-height: 100px;
-      font-family: inherit;
-    }
-
-    .modal-content button {
-      padding: 0.8rem 1.5rem;
-      border: none;
-      border-radius: 8px;
-      background: var(--accent);
-      color: var(--text-dark);
-      cursor: pointer;
-      transition: opacity 0.3s;
-      font-family: inherit;
-    }
-
-    .modal-content button:hover {
-      opacity: 0.9;
-    }
-
-    @media (max-width: 480px) {
-      .modal-content {
-        width: 85%;
-        padding: 1.5rem;
-      }
-    }
-
-    .progress-container {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto 1rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .progress {
-      flex: 1;
-      height: 4px;
-      -webkit-appearance: none;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .progress::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 12px;
-      height: 12px;
-      background: var(--accent);
-      border-radius: 50%;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .progress::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-    }
-
-    .time-display {
-      font-size: 0.9rem;
-      color: var(--text-dark);
-      min-width: 100px;
-      text-align: center;
-    }
-
-    .credits {
-      text-align: center;
-      padding: 2rem;
-      margin-top: 2rem;
-      font-size: 0.9rem;
-      animation: colorChange 5s infinite;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      background: rgba(20, 20, 35, 0.4);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      margin-left: 250px;
-      width: calc(100% - 250px);
-      box-sizing: border-box;
-      transition: margin-left 0.3s, width 0.3s;
-    }
-
-    @keyframes colorChange {
-      0% { color: #ff6b6b; }
-      20% { color: #4ecdc4; }
-      40% { color: #45b7d1; }
-      60% { color: #96ceb4; }
-      80% { color: #ffeead; }
-      100% { color: #ff6b6b; }
-    }
-
-    .credits p {
-      margin: 0;
-      display: inline;
-    }
-
-    .credits p:not(:last-child)::after {
-      content: "•";
-      margin: 0 0.5rem;
-      opacity: 0.5;
-    }
-
-    /* Members Section */
-    .section-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .section-header h2 {
-      color: var(--accent);
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .scroll-hint {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1rem;
-      margin: 1rem 0;
-      transition: opacity 0.5s ease;
-      background: rgba(0, 0, 0, 0.2);
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-    }
-
-    .scroll-hint svg {
-      width: 24px;
-      height: 24px;
-      animation: bounceRight 2s infinite;
-    }
-
-    @keyframes bounceRight {
-      0%, 20%, 50%, 80%, 100% {transform: translateX(0);}
-      40% {transform: translateX(10px);}
-      60% {transform: translateX(5px);}
-    }
-
-    .members-scroll-container {
-      width: 100%;
-      overflow-x: auto;
-      padding: 1rem 0;
-      -webkit-overflow-scrolling: touch;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      -ms-overflow-style: none;
-      position: relative;
-      margin: 0 auto;
-      max-width: 1400px;
-      cursor: grab;
-    }
-    
-    .members-scroll-container::-webkit-scrollbar {
-      height: 12px;
-      display: block !important;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 6px;
-    }
-
-    .members-scroll-container::-webkit-scrollbar-thumb {
-      background: var(--accent);
-      border-radius: 6px;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .members-scroll-container::-webkit-scrollbar-thumb:hover {
-      background: #45b7d1;
-    }
-
-    .members-grid {
-      display: inline-flex;
-      gap: 2rem;
-      padding: 0 2rem;
-      min-width: max-content;
-      width: 100%;
-    }
-
-    .member-item {
-      flex: 0 0 200px;
-      text-align: center;
-      transition: transform 0.3s ease;
-    }
-
-    .member-item:hover {
-      transform: translateY(-5px);
-    }
-
-    .member-image {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      margin: 0 auto 1rem;
-      transition: all 0.3s ease;
-    }
-
-    .member-item:hover .member-image {
-      border-color: #fff;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .member-name {
-      color: #fff;
-      font-weight: 500;
-      margin: 0.5rem 0 0.2rem;
-    }
-
-    .member-number {
-      color: var(--accent);
-      font-size: 0.9rem;
-      opacity: 0.8;
-    }
-
-    @media (max-width: 768px) {
-      .member-item {
-        flex: 0 0 160px;
-      }
-      
-      .member-image {
-        width: 140px;
-        height: 140px;
-      }
-      
-      .section-header h2 {
-        font-size: 1.8rem;
-      }
-    }
-    /* ==================== MOBILE RESPONSIVE ==================== */
-    @media (max-width: 700px) {
-      header, .main-content, .members-section, .gallery-section, .home-section, .credits {
-        margin-left: 0 !important;
-        width: 100% !important;
-        box-sizing: border-box;
-      }
-      header {
-        width: 100vw;
-        left: 0;
-        position: relative;
-        z-index: 1002;
-        padding: 0.6rem 0.3rem 0.6rem 3.2rem;
-        text-align: left;
-      }
-      header h1 {
-        font-size: 1.05rem;
-        padding: 0.2rem 0.2rem;
-        margin: 0;
-      }
-      .home-section, .gallery-section, .members-section {
-        padding: 1.2rem 0.5rem 1.2rem 0.5rem;
-        margin-top: 1.1rem;
-      }
-      .gallery-title, .section-header h2 {
-        font-size: 1.1rem !important;
-        margin-bottom: 0.7rem;
-      }
-      .credits {
-        font-size: 0.85rem;
-        padding: 1rem 0.5rem;
-        margin-top: 1.2rem;
-        border-radius: 10px;
-      }
-      .credits p {
-        font-size: 0.85rem;
-      }
-    
-      .sidebar {
-        width: 80vw;
-        left: -80vw;
-        position: fixed;
-        z-index: 1001;
-        transition: left 0.3s;
-        box-shadow: 2px 0 8px rgba(0,0,0,0.18);
-      }
-      .sidebar.active {
-        left: 0;
-      }
-      .sidebar-toggle {
-        display: block;
-        left: 18px;
-        top: 18px;
-        z-index: 1100;
-      }
-      header h1 {
-        font-size: 1.2rem;
-        padding: 0.7rem 0.2rem;
-      }
-      .gallery {
-        grid-template-columns: 1fr;
-        gap: 0.7rem;
-      }
-      .gallery-title {
-        font-size: 1.1rem;
-      }
-      .gallery-item img {
-        max-width: 90vw;
-        height: auto;
-        border-radius: 10px;
-      }
-      .members-section {
-        margin-left: 0;
-        padding: 0.5rem;
-      }
-      .members-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-      .member-card {
-        flex-direction: column;
-        align-items: center;
-        padding: 0.7rem;
-      }
-      .member-photo {
-        width: 70px;
-        height: 70px;
-      }
-      .member-info h3 {
-        font-size: 1rem;
-      }
-      .member-info p {
-        font-size: 0.8rem;
-      }
-      .sidebar-header {
-        font-size: 1.05rem;
-        padding: 0.6rem 0.2rem;
-      }
-      .sidebar-menu li a {
-        font-size: 0.98rem;
-      }
-      .content {
-        padding: 0.7rem 0.2rem;
-      }
-    }
-
-    @media (min-width: 1400px) {
-      .container,
-      .home-content,
-      .gallery,
-      .members-scroll-container {
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .gallery {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    @media (min-width: 1800px) {
-      .container,
-      .home-content,
-      .gallery,
-      .members-scroll-container {
-        max-width: 1600px;
-      }
-
-      .gallery {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-  </style>
-  <style>
-    @keyframes fadeInOut {
-      0% { opacity: 0.3; }
-      50% { opacity: 1; }
-      100% { opacity: 0.3; }
-    }
-    
-    .copyright {
-      position: relative;
-      display: inline-block;
-      padding: 0.5rem 1rem;
-      background: rgba(124, 152, 171, 0.1);
-      border-radius: 20px;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(124, 152, 171, 0.2);
-      transition: all 0.3s ease;
-    }
-    
-    .copyright:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      background: rgba(124, 152, 171, 0.2);
-    }
-  </style>
-  <style>
-    .film-button {
-      width: 100%;
-      height: 100%;
-      background: rgba(124, 152, 171, 0.1);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      color: var(--text-dark);
-      font-size: 1rem;
-      padding: 1rem;
-    }
-
-    .film-button:hover {
-      background: rgba(124, 152, 171, 0.2);
-      transform: translateY(-2px);
-    }
-  </style>
 </head>
 <body>
-  <header>
-    <h1>Memories Forces Class XII-IPA⚡</h1>
+  <div class="site-intro" role="status" aria-live="polite">
+    <div class="intro-content">
+      <div class="intro-mark">
+        <img src="https://files.catbox.moe/3xwob6.png" alt="" />
+        <span></span>
+      </div>
+      <p class="intro-overline">MEMORIES FORCES</p>
+      <p class="intro-title">Satu kelas, sejuta cerita.</p>
+      <div class="intro-progress" aria-hidden="true"><span></span></div>
+      <p class="intro-caption">Menyiapkan kenangan...</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="navbar-inner">
+      <a class="brand" href="#home" aria-label="Memories Forces, kembali ke beranda">
+        <img loading="eager" fetchpriority="high" decoding="async" src="https://files.catbox.moe/3xwob6.png" alt="" />
+        <span class="brand-copy">
+          <strong>MEMORIES</strong>
+          <small>FORCES · CLASS XII IPA</small>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a class="desktop-nav-link is-active" href="#home" data-nav-section>
+          <span class="nav-index">01</span>Beranda
+        </a>
+        <a class="desktop-nav-link" href="#anggota" data-nav-section>
+          <span class="nav-index">02</span>Anggota
+        </a>
+        <a class="desktop-nav-link" href="#galeri" data-nav-section>
+          <span class="nav-index">03</span>Galeri
+        </a>
+        <a class="nav-feedback" href="#saran" onclick="showOptions(); return false;">
+          Tinggalkan saran
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </nav>
+      <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
-  
-  <!-- Sidebar -->
-  <nav class="sidebar" id="sidebar">
-    <div class="sidebar-header">Menu</div>
+
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  <nav class="sidebar" id="sidebar" aria-label="Navigasi seluler">
+    <div class="sidebar-header">
+      <span>Jelajahi</span>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Tutup menu navigasi">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+          <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
     <ul class="sidebar-menu">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#anggota">Anggota</a></li>
-      <li><a href="#galeri">Galeri</a></li>
-      <li><a href="#musik">Musik</a></li>
-      <li><a href="#saran" onclick="showOptions(); return false;">Saran dan Masukan</a></li>
+      <li><a href="#home" data-nav-section><span>01</span>Beranda</a></li>
+      <li><a href="#anggota" data-nav-section><span>02</span>Anggota kelas</a></li>
+      <li><a href="#galeri" data-nav-section><span>03</span>Galeri kenangan</a></li>
+      <li><a href="#saran" onclick="showOptions(); return false;"><span>✳</span>Saran dan masukan</a></li>
     </ul>
+    <p class="sidebar-note">Tempat cerita kita tinggal.</p>
   </nav>
-  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
-    <span></span><span></span><span></span>
-  </button>
   <div class="main-content">
   <canvas id="bgCanvas"></canvas>
 
@@ -1396,28 +102,37 @@
     <div class="container">
       <div class="home-content">
         <div class="home-text">
-          <h1>Selamat Datang di Kenangan Kelas X-XI-XII IPA</h1>
+          <p class="hero-eyebrow"><span></span>MEMORIES FORCES <i></i> CLASS XII · IPA</p>
+          <h1>Satu kelas,<br /><span>sejuta cerita.</span></h1>
           <p>Ini adalah kumpulan kenangan indah kami selama menempuh pendidikan di MA ASSA'ADAH. Bersama-sama kami telah melewati berbagai momen berharga, tawa, dan tantangan yang membuat persahabatan kami semakin erat.</p>
           <p>Kelas XII IPA bukan hanya tentang pelajaran, tapi juga tentang pertemanan yang akan selalu dikenang. Setiap momen kebersamaan, mulai dari belajar bersama, mengerjakan tugas kelompok, hingga saling mendukung dalam setiap ujian, telah mengukir kenangan yang tak terlupakan.</p>
+          <div class="hero-actions">
+            <a class="hero-primary" href="#galeri">
+              Jelajahi galeri
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="hero-secondary" href="#anggota">Kenali teman sekelas <span>01—35</span></a>
+          </div>
         </div>
         <div class="home-image">
-          <img src="https://files.catbox.moe/3xwob6.png" alt="Profil Kelas XII IPA" class="profile-image" />
+          <div class="hero-image-frame">
+            <span class="hero-image-label">CLASS<br /><strong>XII IPA</strong></span>
+            <img loading="eager" fetchpriority="high" decoding="async" src="https://files.catbox.moe/3xwob6.png" alt="Logo Memories Forces Class XII IPA" class="profile-image" />
+            <div class="hero-image-caption">
+              <strong>Memories Forces</strong>
+              <span>MA ASSA'ADAH · 2022—2025</span>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="hero-footer">
+        <span><i></i> Arsip kenangan kelas</span>
+        <span>Berbeda cerita, satu kenangan.</span>
       </div>
     </div>
   </section>
-
-  <section id="musik" class="music-section">
-    <div class="music-player">
-    <div class="track-title" id="trackTitle">🎵</div>
-    <div class="progress-container">
-      <span id="currentTime">0:00</span>
-      <input type="range" id="progressBar" class="progress" value="0" step="1" />
-      <span id="duration">0:00</span>
-    </div>
-    <button onclick="toggleMusic()">Play/Pause</button>
-    <select id="trackSelect" onchange="selectTrack(this.value)"></select>
-  </div>
 
   <section id="anggota" class="members-section">
     <div class="section-header">
@@ -1448,619 +163,572 @@
       <button class="filter-btn" data-filter="together">Together</button>
       <button class="filter-btn" data-filter="video">Video</button>
       <button class="filter-btn" data-filter="bonus">Bonus</button>
-      <button class="filter-btn" data-filter="bromo" onclick="showComingSoon()">Bromo</button>
+      <button class="filter-btn" data-filter="bromo">Bromo</button>
       <button class="filter-btn" data-filter="random">Random</button>
       <button class="filter-btn" data-filter="film">Film</button>
       <button class="filter-btn" data-filter="sigma">Sigma Human</button>
-      <button class="filter-btn" data-filter="woman2">Cewe 2</button>
-      <button class="filter-btn" data-filter="cowo2">Cowo 2</button>
     </div>
 
     <div class="gallery">
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/gqf1ke.jpg" alt="2022-2023" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/gqf1ke.jpg" alt="2022-2023" />
       </div>
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/aqhfbw.jpg" alt="2023-2024" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/aqhfbw.jpg" alt="2023-2024" />
       </div>
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/v7lqww.jpg" alt="2024-2025" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/v7lqww.jpg" alt="2024-2025" />
       </div>
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/jm56ig.png" alt="Prambanan" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/jm56ig.png" alt="Prambanan" />
       </div>
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/422ha1.jpg" alt="Omah Oblong" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/422ha1.jpg" alt="Omah Oblong" />
       </div>
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/jp2tsx.jpg" alt="Gunung Bromo" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/jp2tsx.jpg" alt="Gunung Bromo" />
       </div>
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/uw5lyi.jpg" alt="Bukit Teletabis" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/uw5lyi.jpg" alt="Bukit Teletabis" />
       </div>
       <div class="item" data-category="all">
-        <img src="https://files.catbox.moe/1nthda.JPG" alt="Foto Angkatan" />
+        <img loading="lazy" decoding="async" src="https://files.catbox.moe/1nthda.JPG" alt="Foto Angkatan" />
       </div>
       <!-- Poto Cewe -->
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0105.jpg" alt="Foto Cewe 1" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0105.jpg" alt="Foto Cewe 1" />
       </div>
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0104.jpg" alt="Foto Cewe 2" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0104.jpg" alt="Foto Cewe 2" />
       </div>
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0103.jpg" alt="Foto Cewe 3" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0103.jpg" alt="Foto Cewe 3" />
       </div>
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0096.jpg" alt="Foto Cewe 4" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0096.jpg" alt="Foto Cewe 4" />
       </div>
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0086.jpg" alt="Foto Cewe 5" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0086.jpg" alt="Foto Cewe 5" />
       </div>
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0085.jpg" alt="Foto Cewe 6" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0085.jpg" alt="Foto Cewe 6" />
       </div>
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0084.jpg" alt="Foto Cewe 7" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0084.jpg" alt="Foto Cewe 7" />
       </div>
       <div class="item" data-category="cewe">
-        <img src="Poto Cewe/IMG-20250609-WA0083.jpg" alt="Foto Cewe 8" />
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20250609-WA0083.jpg" alt="Foto Cewe 8" />
       </div>
       <!-- Poto Cowo -->
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0102.jpg" alt="Foto Cowo 1" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0102.jpg" alt="Foto Cowo 1" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0101.jpg" alt="Foto Cowo 2" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0101.jpg" alt="Foto Cowo 2" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0100.jpg" alt="Foto Cowo 3" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0100.jpg" alt="Foto Cowo 3" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0099.jpg" alt="Foto Cowo 4" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0099.jpg" alt="Foto Cowo 4" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0098.jpg" alt="Foto Cowo 5" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0098.jpg" alt="Foto Cowo 5" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0095.jpg" alt="Foto Cowo 6" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0095.jpg" alt="Foto Cowo 6" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0094.jpg" alt="Foto Cowo 7" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0094.jpg" alt="Foto Cowo 7" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0093.jpg" alt="Foto Cowo 8" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0093.jpg" alt="Foto Cowo 8" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0092.jpg" alt="Foto Cowo 9" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0092.jpg" alt="Foto Cowo 9" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0088.jpg" alt="Foto Cowo 10" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0088.jpg" alt="Foto Cowo 10" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0090.jpg" alt="Foto Cowo 11" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0090.jpg" alt="Foto Cowo 11" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0091.jpg" alt="Foto Cowo 12" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0091.jpg" alt="Foto Cowo 12" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0089.jpg" alt="Foto Cowo 13" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0089.jpg" alt="Foto Cowo 13" />
       </div>
       <div class="item" data-category="cowo">
-        <img src="Poto Cowo/IMG-20250609-WA0087.jpg" alt="Foto Cowo 14" />
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250609-WA0087.jpg" alt="Foto Cowo 14" />
       </div>
       <!-- Together -->
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0117.jpg" alt="Together 1" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0117.jpg" alt="Together 1" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0116.jpg" alt="Together 2" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0116.jpg" alt="Together 2" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0115.jpg" alt="Together 3" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0115.jpg" alt="Together 3" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0114.jpg" alt="Together 4" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0114.jpg" alt="Together 4" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0113.jpg" alt="Together 5" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0113.jpg" alt="Together 5" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0112.jpg" alt="Together 6" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0112.jpg" alt="Together 6" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0111.jpg" alt="Together 7" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0111.jpg" alt="Together 7" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0109.jpg" alt="Together 8" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0109.jpg" alt="Together 8" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0110.jpg" alt="Together 9" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0110.jpg" alt="Together 9" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0107.jpg" alt="Together 10" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0107.jpg" alt="Together 10" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0108.jpg" alt="Together 11" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0108.jpg" alt="Together 11" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0106.jpg" alt="Together 12" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0106.jpg" alt="Together 12" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0082.jpg" alt="Together 13" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0082.jpg" alt="Together 13" />
       </div>
       <div class="item" data-category="together">
-        <img src="Together/IMG-20250609-WA0081.jpg" alt="Together 14" />
+        <img loading="lazy" decoding="async" src="Together/IMG-20250609-WA0081.jpg" alt="Together 14" />
       </div>
       <!-- Video -->
-      <div class="item" data-category="video">
-        <video src="Video/VID-20250609-WA0097.mp4" type="Video/mp4" controls></video>
+      <div class="item video-item" data-category="video">
+        <video class="gallery-video" preload="none" playsinline controls poster="Video/video-poster.svg" aria-label="Video kenangan 1">
+          <source src="Video/VID-20250609-WA0097.mp4" type="video/mp4" />
+        </video>
       </div>
-      <div class="item" data-category="video">
-        <video src="Video/VID-20250610-WA0200.mp4" type="Video/mp4" controls></video>
+      <div class="item video-item" data-category="video">
+        <video class="gallery-video" preload="none" playsinline controls poster="Video/video-poster.svg" aria-label="Video kenangan 2">
+          <source src="Video/VID-20250610-WA0200.mp4" type="video/mp4" />
+        </video>
       </div>
-      <div class="item" data-category="video">
-        <video src="Video/VID-20250610-WA0201.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/vcrrqt.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/w3m2zx.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/9xlac3.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/zp362z.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/kzp8h2.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/j72ejf.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/5vwj35.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/zwqhcm.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/c4qov1.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/12lht5.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/n3su49.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/izaipk.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/6bilvn.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/gp057i.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/wyihg0.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/bez91z.mp4" type="Video/mp4" controls></video>
-      </div>
-      <div class="item" data-category="video">
-        <video src="https://files.catbox.moe/qcq9x1.mp4" type="Video/mp4" controls></video>
+      <div class="item video-item" data-category="video">
+        <video class="gallery-video" preload="none" playsinline controls poster="Video/video-poster.svg" aria-label="Video kenangan 3">
+          <source src="Video/VID-20250610-WA0201.mp4" type="video/mp4" />
+        </video>
       </div>
       <!-- Random -->
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0229.jpg" alt="Random 1" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0229.jpg" alt="Random 1" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0228.jpg" alt="Random 2" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0228.jpg" alt="Random 2" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0227.jpg" alt="Random 3" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0227.jpg" alt="Random 3" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0225.jpg" alt="Random 4" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0225.jpg" alt="Random 4" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0223.jpg" alt="Random 5" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0223.jpg" alt="Random 5" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0222.jpg" alt="Random 6" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0222.jpg" alt="Random 6" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0220.jpg" alt="Random 7" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0220.jpg" alt="Random 7" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0219.jpg" alt="Random 8" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0219.jpg" alt="Random 8" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0218.jpg" alt="Random 9" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0218.jpg" alt="Random 9" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0217.jpg" alt="Random 10" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0217.jpg" alt="Random 10" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0216.jpg" alt="Random 11" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0216.jpg" alt="Random 11" />
       </div>
       <div class="item" data-category="random">
-        <img src="Random/IMG-20250610-WA0215.jpg" alt="Random 12" />
+        <img loading="lazy" decoding="async" src="Random/IMG-20250610-WA0215.jpg" alt="Random 12" />
       </div>
       <!-- W class images -->
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250611-WA0026.jpg" alt="W class 1" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250611-WA0026.jpg" alt="W class 1" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250611-WA0024.jpg" alt="W class 2" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250611-WA0024.jpg" alt="W class 2" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250611-WA0023.jpg" alt="W class 3" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250611-WA0023.jpg" alt="W class 3" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250611-WA0016.jpg" alt="W class 4" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250611-WA0016.jpg" alt="W class 4" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250611-WA0014.jpg" alt="W class 5" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250611-WA0014.jpg" alt="W class 5" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250611-WA0013.jpg" alt="W class 6" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250611-WA0013.jpg" alt="W class 6" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0013.jpg" alt="W class 7" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0013.jpg" alt="W class 7" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250225-WA0020.jpg" alt="W class 8" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250225-WA0020.jpg" alt="W class 8" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250225-WA0019.jpg" alt="W class 9" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250225-WA0019.jpg" alt="W class 9" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250225-WA0015.jpg" alt="W class 10" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250225-WA0015.jpg" alt="W class 10" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250223-WA0030.jpg" alt="W class 11" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250223-WA0030.jpg" alt="W class 11" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250125-WA0059.jpg" alt="W class 12" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250125-WA0059.jpg" alt="W class 12" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250125-WA0067.jpg" alt="W class 13" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250125-WA0067.jpg" alt="W class 13" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250125-WA0063.jpg" alt="W class 14" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250125-WA0063.jpg" alt="W class 14" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250125-WA0053.jpg" alt="W class 15" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250125-WA0053.jpg" alt="W class 15" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250125-WA0047.jpg" alt="W class 16" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250125-WA0047.jpg" alt="W class 16" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20250108-WA0009.jpg" alt="W class 17" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20250108-WA0009.jpg" alt="W class 17" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0077.jpg" alt="W class 18" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0077.jpg" alt="W class 18" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0079.jpg" alt="W class 19" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0079.jpg" alt="W class 19" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0069.jpg" alt="W class 20" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0069.jpg" alt="W class 20" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0065.jpg" alt="W class 21" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0065.jpg" alt="W class 21" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0063.jpg" alt="W class 22" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0063.jpg" alt="W class 22" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0058.jpg" alt="W class 23" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0058.jpg" alt="W class 23" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0055.jpg" alt="W class 24" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0055.jpg" alt="W class 24" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0053.jpg" alt="W class 25" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0053.jpg" alt="W class 25" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0051.jpg" alt="W class 26" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0051.jpg" alt="W class 26" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0049.jpg" alt="W class 27" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0049.jpg" alt="W class 27" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0047.jpg" alt="W class 28" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0047.jpg" alt="W class 28" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0045.jpg" alt="W class 29" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0045.jpg" alt="W class 29" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20241212-WA0044.jpg" alt="W class 30" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20241212-WA0044.jpg" alt="W class 30" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20240819-WA0000.jpg" alt="W class 31" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20240819-WA0000.jpg" alt="W class 31" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20240817-WA0042.jpg" alt="W class 32" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20240817-WA0042.jpg" alt="W class 32" />
       </div>
       <div class="item" data-category="random">
-        <img src="W class/IMG-20240817-WA0038.jpg" alt="W class 33" />
+        <img loading="lazy" decoding="async" src="W class/IMG-20240817-WA0038.jpg" alt="W class 33" />
       </div>
       <!-- Sigma Human -->
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250611-WA0012.jpg" alt="Sigma Human 1" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250611-WA0012.jpg" alt="Sigma Human 1" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/1749606891423.jpg" alt="Sigma Human 2" />
+        <img loading="lazy" decoding="async" src="Sigma Human/1749606891423.jpg" alt="Sigma Human 2" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/1749606880329.jpg" alt="Sigma Human 3" />
+        <img loading="lazy" decoding="async" src="Sigma Human/1749606880329.jpg" alt="Sigma Human 3" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/Tak berjudul123_20250610221344.png" alt="Sigma Human 4" />
+        <img loading="lazy" decoding="async" src="Sigma Human/Tak berjudul123_20250610221344.png" alt="Sigma Human 4" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/1749567965964.jpg" alt="Sigma Human 5" />
+        <img loading="lazy" decoding="async" src="Sigma Human/1749567965964.jpg" alt="Sigma Human 5" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250609-WA0075.jpg" alt="Sigma Human 6" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250609-WA0075.jpg" alt="Sigma Human 6" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250609-WA0074.jpg" alt="Sigma Human 7" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250609-WA0074.jpg" alt="Sigma Human 7" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250609-WA0073.jpg" alt="Sigma Human 8" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250609-WA0073.jpg" alt="Sigma Human 8" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250608-WA0071.jpg" alt="Sigma Human 9" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250608-WA0071.jpg" alt="Sigma Human 9" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250514-WA0024.jpg" alt="Sigma Human 10" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250514-WA0024.jpg" alt="Sigma Human 10" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/1000197870.jpg" alt="Sigma Human 11" />
+        <img loading="lazy" decoding="async" src="Sigma Human/1000197870.jpg" alt="Sigma Human 11" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/1000119732.jpg" alt="Sigma Human 12" />
+        <img loading="lazy" decoding="async" src="Sigma Human/1000119732.jpg" alt="Sigma Human 12" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0019.jpg" alt="Sigma Human 13" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0019.jpg" alt="Sigma Human 13" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0018.jpg" alt="Sigma Human 14" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0018.jpg" alt="Sigma Human 14" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0017.jpg" alt="Sigma Human 15" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0017.jpg" alt="Sigma Human 15" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0016.jpg" alt="Sigma Human 16" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0016.jpg" alt="Sigma Human 16" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0015.jpg" alt="Sigma Human 17" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0015.jpg" alt="Sigma Human 17" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0014.jpg" alt="Sigma Human 18" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0014.jpg" alt="Sigma Human 18" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0013.jpg" alt="Sigma Human 19" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0013.jpg" alt="Sigma Human 19" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0011.jpg" alt="Sigma Human 20" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0011.jpg" alt="Sigma Human 20" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20250118-WA0010.jpg" alt="Sigma Human 21" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20250118-WA0010.jpg" alt="Sigma Human 21" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20241120-WA0114.jpg" alt="Sigma Human 22" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20241120-WA0114.jpg" alt="Sigma Human 22" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20241016-WA0037.jpg" alt="Sigma Human 23" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20241016-WA0037.jpg" alt="Sigma Human 23" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20241007-WA0059.jpeg" alt="Sigma Human 24" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20241007-WA0059.jpeg" alt="Sigma Human 24" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20240926-WA0011.jpg" alt="Sigma Human 25" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20240926-WA0011.jpg" alt="Sigma Human 25" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20241005-WA0037.jpg" alt="Sigma Human 26" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20241005-WA0037.jpg" alt="Sigma Human 26" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20240826-WA0033.jpg" alt="Sigma Human 27" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20240826-WA0033.jpg" alt="Sigma Human 27" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20240822-WA0015.jpg" alt="Sigma Human 28" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20240822-WA0015.jpg" alt="Sigma Human 28" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20240813-WA0037.jpg" alt="Sigma Human 29" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20240813-WA0037.jpg" alt="Sigma Human 29" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG-20240624-WA0010.jpg" alt="Sigma Human 30" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG-20240624-WA0010.jpg" alt="Sigma Human 30" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG_20240210_151738_167.jpg" alt="Sigma Human 31" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG_20240210_151738_167.jpg" alt="Sigma Human 31" />
       </div>
       <div class="item" data-category="sigma">
-        <img src="Sigma Human/IMG_20231204_105330_867.jpg" alt="Sigma Human 32" />
+        <img loading="lazy" decoding="async" src="Sigma Human/IMG_20231204_105330_867.jpg" alt="Sigma Human 32" />
       </div>
-      <!-- Woman 2 -->
-      <div class="item" data-category="woman2">
-        <img src="Poto Cewe/Woman 2/IMG-20241106-WA0073.jpg" alt="Woman 2 1" />
+      <!-- Poto Cewe (sebelumnya Cewe 2) -->
+      <div class="item" data-category="cewe">
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20241106-WA0073.jpg" alt="Foto Cewe 9" />
       </div>
-      <div class="item" data-category="woman2">
-        <img src="Poto Cewe/Woman 2/IMG-20241106-WA0069.jpg" alt="Woman 2 2" />
+      <div class="item" data-category="cewe">
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20241106-WA0069.jpg" alt="Foto Cewe 10" />
       </div>
-      <div class="item" data-category="woman2">
-        <img src="Poto Cewe/Woman 2/IMG-20241106-WA0067.jpg" alt="Woman 2 3" />
+      <div class="item" data-category="cewe">
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20241106-WA0067.jpg" alt="Foto Cewe 11" />
       </div>
-      <div class="item" data-category="woman2">
-        <img src="Poto Cewe/Woman 2/IMG-20241106-WA0061.jpg" alt="Woman 2 4" />
+      <div class="item" data-category="cewe">
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20241106-WA0061.jpg" alt="Foto Cewe 12" />
       </div>
-      <div class="item" data-category="woman2">
-        <img src="Poto Cewe/Woman 2/IMG-20241106-WA0059.jpg" alt="Woman 2 5" />
+      <div class="item" data-category="cewe">
+        <img loading="lazy" decoding="async" src="Poto Cewe/IMG-20241106-WA0059.jpg" alt="Foto Cewe 13" />
       </div>
 
-      <!-- Cowo 2 -->
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250611-WA0027.jpg" alt="Cowo 2 1" />
+      <!-- Poto Cowo (sebelumnya Cowo 2) -->
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250611-WA0027.jpg" alt="Foto Cowo 15" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250611-WA0022.jpg" alt="Cowo 2 2" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250611-WA0022.jpg" alt="Foto Cowo 16" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20241212-WA0031.jpg" alt="Cowo 2 3" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20241212-WA0031.jpg" alt="Foto Cowo 17" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250226-WA0017.jpg" alt="Cowo 2 4" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250226-WA0017.jpg" alt="Foto Cowo 18" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250226-WA0011.jpg" alt="Cowo 2 5" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250226-WA0011.jpg" alt="Foto Cowo 19" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250226-WA0009.jpg" alt="Cowo 2 6" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250226-WA0009.jpg" alt="Foto Cowo 20" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250226-WA0005.jpg" alt="Cowo 2 7" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250226-WA0005.jpg" alt="Foto Cowo 21" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250118-WA0007.jpg" alt="Cowo 2 8" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250118-WA0007.jpg" alt="Foto Cowo 22" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250118-WA0006.jpg" alt="Cowo 2 9" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250118-WA0006.jpg" alt="Foto Cowo 23" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20250118-WA0005.jpg" alt="Cowo 2 10" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20250118-WA0005.jpg" alt="Foto Cowo 24" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20241212-WA0020.jpg" alt="Cowo 2 11" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20241212-WA0020.jpg" alt="Foto Cowo 25" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20241106-WA0055.jpg" alt="Cowo 2 12" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20241106-WA0055.jpg" alt="Foto Cowo 26" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20241106-WA0057.jpg" alt="Cowo 2 13" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20241106-WA0057.jpg" alt="Foto Cowo 27" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20241106-WA0053.jpg" alt="Cowo 2 14" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20241106-WA0053.jpg" alt="Foto Cowo 28" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20241106-WA0051.jpg" alt="Cowo 2 15" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20241106-WA0051.jpg" alt="Foto Cowo 29" />
       </div>
-      <div class="item" data-category="cowo2">
-        <img src="Poto Cowo/Cowo 2/IMG-20241106-WA0049.jpg" alt="Cowo 2 16" />
+      <div class="item" data-category="cowo">
+        <img loading="lazy" decoding="async" src="Poto Cowo/IMG-20241106-WA0049.jpg" alt="Foto Cowo 30" />
       </div>
       <!-- Film -->
-      <div class="item" data-category="film" style="grid-column: span 1; grid-row: span 1;">
+      <div class="item film-grid-item" data-category="film">
         <button class="film-button" onclick="window.open('https://drive.google.com/file/d/1-NCeXGtD4hHM23wVO0oVynxmQ9Sw7xQh/view', '_blank')">
           Lihat Film Angakatan
         </button>
       </div>
       <!-- Bonus -->
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240402-WA0062.jpg" alt="Bonus 1" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240402-WA0062.jpg" alt="Bonus 1" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240726-WA0179.jpg" alt="Bonus 2" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240726-WA0179.jpg" alt="Bonus 2" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240809-WA0024.jpg" alt="Bonus 3" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240809-WA0024.jpg" alt="Bonus 3" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240809-WA0043.jpg" alt="Bonus 4" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240809-WA0043.jpg" alt="Bonus 4" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240809-WA0059.jpg" alt="Bonus 5" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240809-WA0059.jpg" alt="Bonus 5" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240809-WA0067.jpg" alt="Bonus 6" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240809-WA0067.jpg" alt="Bonus 6" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240809-WA0071.jpg" alt="Bonus 7" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240809-WA0071.jpg" alt="Bonus 7" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20240809-WA0073.jpg" alt="Bonus 8" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20240809-WA0073.jpg" alt="Bonus 8" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0097.jpg" alt="Bonus 9" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0097.jpg" alt="Bonus 9" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0099.jpg" alt="Bonus 10" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0099.jpg" alt="Bonus 10" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0100.jpg" alt="Bonus 11" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0100.jpg" alt="Bonus 11" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0102.jpg" alt="Bonus 12" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0102.jpg" alt="Bonus 12" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0104.jpg" alt="Bonus 13" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0104.jpg" alt="Bonus 13" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0106.jpg" alt="Bonus 14" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0106.jpg" alt="Bonus 14" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0114.jpg" alt="Bonus 15" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0114.jpg" alt="Bonus 15" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0116.jpg" alt="Bonus 16" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0116.jpg" alt="Bonus 16" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0117.jpg" alt="Bonus 17" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0117.jpg" alt="Bonus 17" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0118.jpg" alt="Bonus 18" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0118.jpg" alt="Bonus 18" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0120.jpg" alt="Bonus 19" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0120.jpg" alt="Bonus 19" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0122.jpg" alt="Bonus 20" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0122.jpg" alt="Bonus 20" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0144.jpg" alt="Bonus 21" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0144.jpg" alt="Bonus 21" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0145.jpg" alt="Bonus 22" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0145.jpg" alt="Bonus 22" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0146.jpg" alt="Bonus 23" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0146.jpg" alt="Bonus 23" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0149.jpg" alt="Bonus 24" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0149.jpg" alt="Bonus 24" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG-20250611-WA0150.jpg" alt="Bonus 25" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG-20250611-WA0150.jpg" alt="Bonus 25" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20240226_104538.jpg" alt="Bonus 26" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20240226_104538.jpg" alt="Bonus 26" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20240305_114615.jpg" alt="Bonus 27" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20240305_114615.jpg" alt="Bonus 27" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20240730_073325.jpg" alt="Bonus 28" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20240730_073325.jpg" alt="Bonus 28" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20240730_143016.jpg" alt="Bonus 29" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20240730_143016.jpg" alt="Bonus 29" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20240730_143020.jpg" alt="Bonus 30" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20240730_143020.jpg" alt="Bonus 30" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20240920_115635.jpg" alt="Bonus 31" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20240920_115635.jpg" alt="Bonus 31" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20240920_160540.jpg" alt="Bonus 32" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20240920_160540.jpg" alt="Bonus 32" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/IMG_20250113_090628.jpg" alt="Bonus 33" />
+        <img loading="lazy" decoding="async" src="Bonus/IMG_20250113_090628.jpg" alt="Bonus 33" />
       </div>
       <div class="item" data-category="bonus">
-        <img src="Bonus/lutfi [C5120F3].png" alt="Bonus 34" />
+        <img loading="lazy" decoding="async" src="Bonus/lutfi [C5120F3].png" alt="Bonus 34" />
       </div>
     </div>
   </div>
@@ -2072,7 +740,7 @@
     <p>Myself</p>
     <p>GPT</p>
     <p>Cursor</p>
-    <p class="copyright" style="margin-top: 1rem; font-size: 0.9rem; animation: fadeInOut 2s infinite;">© 2025 Memories Forces Class XII-IPA. All rights reserved.</p>
+    <p class="copyright">© 2025 Memories Forces Class XII-IPA. All rights reserved.</p>
   </div>
 
   <div class="modal" id="modal" onclick="hideOptions()">
@@ -2088,7 +756,7 @@
         <textarea placeholder="Tulis saran Anda di sini..." required></textarea>
         <button type="submit">Kirim Saran</button>
       </form>
-      <button onclick="hideOptions()" style="margin-top: 1rem; background: transparent; border: 1px solid var(--accent);">Tutup</button>
+      <button class="modal-close-button modal-close-button--outline" onclick="hideOptions()">Tutup</button>
     </div>
   </div>
 
@@ -2131,158 +799,22 @@
     <div class="modal-content" onclick="event.stopPropagation()">
       <h3>Cooming Soon</h3>
       <p>Gambar Bromo akan segera hadir!</p>
-      <button onclick="hideComingSoon()" style="margin-top: 1rem;">Tutup</button>
+      <button class="modal-close-button" onclick="hideComingSoon()">Tutup</button>
     </div>
   </div>
 
   <div class="modal" id="randomImageModal">
     <div class="modal-content" onclick="event.stopPropagation()">
       <h3>Random Image</h3>
-      <div id="randomImageContainer" style="margin: 1rem 0;">
-        <img id="randomImage" style="max-width: 100%; border-radius: 8px;" />
+      <div id="randomImageContainer" class="random-image-container">
+        <img id="randomImage" class="random-image" loading="eager" decoding="async" />
       </div>
-      <button onclick="showRandomImage()" style="margin-right: 0.5rem;">Random Lagi</button>
+      <button class="random-image-more" onclick="showRandomImage()">Random Lagi</button>
       <button onclick="hideRandomImage()">Tutup</button>
     </div>
   </div>
 
-  <audio id="bgMusic"></audio>
-
   <script>
-    const audio = document.getElementById('bgMusic');
-    const trackTitle = document.getElementById('trackTitle');
-    const progressBar = document.getElementById('progressBar');
-    const trackSelect = document.getElementById('trackSelect');
-    const currentTimeDisplay = document.getElementById('currentTime');
-    const durationDisplay = document.getElementById('duration');
-
-    const tracks = [
-      { title: "Multo, Cup of Joe", url: "https://files.catbox.moe/5rz3p4.mp3" },
-      { title: "Someone to Stay", url: "https://files.catbox.moe/qc3usy.mp3" },
-      { title: "Sempurna English Version", url: "https://files.catbox.moe/f1uj7t.mp3" },
-      { title: "Kangen Band - Bintang 14 Hari", url: "https://files.catbox.moe/6ikwfb.mp3" },
-      { title: "Sempurna Indonesian Version", url: "https://files.catbox.moe/6sauxu.mp3" },
-      { title: "Walking in the Wind - One Direction", url: "https://files.catbox.moe/hvjl0h.mp3"},
-      { title: "Where We Are - One Direction", url: "https://files.catbox.moe/nplufo.mp3"},
-      { title: "Lana Del Rey - Cinnamon Girl", url: "https://files.catbox.moe/es7unz.mp3" },
-      { title: "Milk & Bone - Natalie", url: "https://files.catbox.moe/w32blj.mp3" },
-      { title: "Sea Of Feelings (Slowed)", url: "https://files.catbox.moe/r5a8b5.mp3" },
-      { title: "CHARLIE PUTH - One Call Away", url: "https://files.catbox.moe/7wg02i.mp3" },
-      { title: "everything works out in the end, Luke Willies", url: "https://files.catbox.moe/3o33by.mp3" },
-      { title: "ours to keep, Kendis", url: "https://files.catbox.moe/4c5c3q.mp3" },
-      { title: "message in a bottle, Taylor Swift", url: "https://files.catbox.moe/jp0bfp.mp3" },
-      { title: "KAMI PHONK, Dr.M0B", url: "https://files.catbox.moe/ih8cxl.mp3" },
-      { title: "DEFEATED, Dr.M0b", url: "https://files.catbox.moe/evm9e1.mp3" },
-      { title: "Ava, Famy", url: "https://files.catbox.moe/g50rmm.mp3" }
-    ];
-
-    let currentTrackIndex = 0;
-    let isLooping = false;
-    let isShuffling = false;
-
-    function toggleMusic() {
-      if (!audio.src) {
-        selectTrack(0);
-        return;
-      }
-      
-      const playButton = document.querySelector('button[onclick="toggleMusic()"]');
-      const currentTrack = tracks[currentTrackIndex];
-      
-      if (audio.paused) {
-        audio.play()
-          .then(() => {
-            playButton.classList.add('active');
-            trackTitle.textContent = '🎵 ' + currentTrack.title;
-          })
-          .catch(error => {
-            console.error('Playback failed:', error);
-            trackTitle.textContent = '❌ Click to play';
-            playButton.classList.remove('active');
-          });
-      } else {
-        audio.pause();
-        playButton.classList.remove('active');
-        trackTitle.textContent = '🎵 ' + currentTrack.title;
-      }
-    }
-
-    function selectTrack(index) {
-      currentTrackIndex = parseInt(index);
-      const track = tracks[currentTrackIndex];
-      
-      // Reset audio state
-      audio.pause();
-      audio.currentTime = 0;
-      
-      // Set new source
-      audio.src = track.url;
-      trackTitle.textContent = '🎵 ' + track.title;
-      trackSelect.value = index;
-      
-      // Reset progress bar and time display
-      progressBar.value = 0;
-      currentTimeDisplay.textContent = '0:00';
-      durationDisplay.textContent = '0:00';
-      
-      // Add error handling for audio loading
-      audio.onerror = function() {
-        console.error('Error loading audio:', track.url);
-        trackTitle.textContent = '❌ Error loading track';
-      };
-    }
-
-    // Tambahkan event listener untuk memastikan judul berubah saat audio dimuat
-    audio.addEventListener('loadedmetadata', () => {
-      const currentTrack = tracks[currentTrackIndex];
-      trackTitle.textContent = '🎵 ' + currentTrack.title;
-    });
-
-    // Tambahkan event listener untuk auto-play ke lagu berikutnya
-    audio.addEventListener('ended', () => {
-      if (isLooping) {
-        // Jika mode loop aktif, ulangi lagu yang sama
-        audio.currentTime = 0;
-        audio.play();
-      } else {
-        // Jika mode loop tidak aktif, lanjut ke lagu berikutnya
-        currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
-        selectTrack(currentTrackIndex);
-        audio.play();
-      }
-    });
-
-    window.onload = () => {
-      tracks.forEach((track, index) => {
-        const option = document.createElement('option');
-        option.value = index;
-        option.textContent = track.title;
-        trackSelect.appendChild(option);
-      });
-      selectTrack(0);
-    };
-
-    function formatTime(seconds) {
-      if (isNaN(seconds)) return '0:00';
-      const minutes = Math.floor(seconds / 60);
-      const remainingSeconds = Math.floor(seconds % 60);
-      return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
-    }
-
-    audio.addEventListener('timeupdate', () => {
-      if (audio.duration && !isNaN(audio.duration)) {
-        progressBar.value = (audio.currentTime / audio.duration) * 100;
-        currentTimeDisplay.textContent = formatTime(audio.currentTime);
-        durationDisplay.textContent = formatTime(audio.duration);
-      }
-    });
-
-    // Tambahkan event listener untuk mengubah durasi saat progress bar diubah
-    progressBar.addEventListener('input', () => {
-      const seekTime = (progressBar.value / 100) * audio.duration;
-      audio.currentTime = seekTime;
-    });
-
     // Background animated balls
     const canvas = document.getElementById('bgCanvas');
     const ctx = canvas.getContext('2d');
@@ -2290,20 +822,24 @@
     canvas.height = window.innerHeight;
 
     let balls = [];
-    const ballCount = 50;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ballCount = prefersReducedMotion ? 0 : Math.min(20, Math.ceil(window.innerWidth / 70));
 
     for (let i = 0; i < ballCount; i++) {
       balls.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 10 + 5,
-        dx: (Math.random() - 0.5) * 0.5,
-        dy: (Math.random() - 0.5) * 0.5,
-        color: `rgba(124,152,171,${Math.random() * 0.4 + 0.1})`
+        r: Math.random() * 7 + 3,
+        dx: (Math.random() - 0.5) * 0.25,
+        dy: (Math.random() - 0.5) * 0.25,
+        color: `rgba(${i % 2 === 0 ? '145,221,242' : '244,202,82'},${Math.random() * 0.15 + 0.04})`
       });
     }
 
+    let animationFrameId;
     function animateBalls() {
+      if (document.hidden || prefersReducedMotion) return;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       balls.forEach(ball => {
         ball.x += ball.dx;
@@ -2320,7 +856,7 @@
         ctx.fill();
       });
 
-      requestAnimationFrame(animateBalls);
+      animationFrameId = requestAnimationFrame(animateBalls);
     }
 
     // Generate and manage member items
@@ -2372,7 +908,7 @@
         const memberItem = document.createElement('div');
         memberItem.className = 'member-item';
         memberItem.innerHTML = `
-          <img src="anggota/${memberNumber}.JPG" alt="${memberNames[i-1]}" class="member-image">
+          <img loading="lazy" decoding="async" src="anggota/${memberNumber}.JPG" alt="${memberNames[i-1]}" class="member-image">
           <div class="member-name">${memberNames[i-1]}</div>
           <div class="member-number">Absen ${i}</div>
         `;
@@ -2391,7 +927,15 @@
       }
     }
 
-    animateBalls();
+    if (!prefersReducedMotion) animateBalls();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId);
+      } else if (!prefersReducedMotion) {
+        animateBalls();
+      }
+    });
 
     window.addEventListener('resize', () => {
       canvas.width = window.innerWidth;
@@ -2452,33 +996,106 @@
     // Gallery filter functionality
     document.addEventListener('DOMContentLoaded', function() {
       const filterButtons = document.querySelectorAll('.filter-btn');
-      const galleryItems = document.querySelectorAll('.gallery .item');
+      const gallery = document.querySelector('.gallery');
+      let activeFilter = null;
 
-      // Show all items initially
-      galleryItems.forEach(item => {
-        if (item.dataset.category === 'all') {
-          item.classList.add('show');
-        }
-      });
+      const applyGalleryFilter = () => {
+        gallery.querySelectorAll('.item').forEach(item => {
+          const matches = activeFilter === null
+            ? item.dataset.category === 'all'
+            : activeFilter === 'all' || item.dataset.category === activeFilter;
+          item.classList.toggle('show', matches);
+        });
+      };
+
+      const attachVideoErrorHandling = video => {
+        const videoItem = video.closest('.video-item');
+        video.addEventListener('error', () => {
+          if (!videoItem) return;
+          videoItem.classList.add('video-error');
+          if (!videoItem.querySelector('.video-error-message')) {
+            const message = document.createElement('span');
+            message.className = 'video-error-message';
+            message.setAttribute('role', 'status');
+            message.textContent = 'Video ini tidak dapat dimuat.';
+            videoItem.appendChild(message);
+          }
+        });
+        video.addEventListener('playing', () => {
+          if (videoItem) videoItem.classList.remove('video-error');
+        });
+      };
+
+      const loadUploadedGalleryItems = async () => {
+        if (window.location.protocol === 'file:') return;
+        const categories = new Set(['cewe', 'cowo', 'together', 'video', 'bonus', 'bromo', 'random', 'sigma']);
+        const response = await fetch('./gallery.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`gallery.json gagal dimuat (${response.status}).`);
+        const uploads = await response.json();
+        if (!Array.isArray(uploads)) throw new Error('Format gallery.json tidak valid.');
+
+        uploads.forEach(upload => {
+          if (!upload || !categories.has(upload.category)) return;
+          if (upload.type !== 'image' && upload.type !== 'video') return;
+          const isVideo = upload.type === 'video';
+          const filePattern = new RegExp(
+            `^uploads/${upload.category}/[a-f0-9-]{36}\\.(?:${isVideo ? 'mp4|webm' : 'jpg|png|webp'})$`,
+            'i'
+          );
+          if (typeof upload.path !== 'string' || !filePattern.test(upload.path)) return;
+          if ((upload.category === 'video') !== isVideo) return;
+
+          const item = document.createElement('div');
+          item.className = isVideo ? 'item video-item' : 'item';
+          item.dataset.category = upload.category;
+
+          if (isVideo) {
+            const video = document.createElement('video');
+            video.className = 'gallery-video';
+            video.preload = 'none';
+            video.playsInline = true;
+            video.controls = true;
+            video.poster = 'Video/video-poster.svg';
+            video.setAttribute('aria-label', upload.caption || 'Video kenangan');
+            const source = document.createElement('source');
+            source.src = upload.path;
+            source.type = upload.path.endsWith('.webm') ? 'video/webm' : 'video/mp4';
+            video.appendChild(source);
+            item.appendChild(video);
+            attachVideoErrorHandling(video);
+          } else {
+            const image = document.createElement('img');
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.src = upload.path;
+            image.alt = upload.caption || `Foto ${upload.category}`;
+            item.appendChild(image);
+          }
+
+          if (typeof upload.caption === 'string' && upload.caption.trim()) {
+            const caption = document.createElement('span');
+            caption.className = 'gallery-caption';
+            caption.textContent = upload.caption.slice(0, 120);
+            item.appendChild(caption);
+          }
+          gallery.appendChild(item);
+        });
+      };
 
       filterButtons.forEach(button => {
         button.addEventListener('click', () => {
-          // Remove active class from all buttons
           filterButtons.forEach(btn => btn.classList.remove('active'));
-          // Add active class to clicked button
           button.classList.add('active');
-
-          const filterValue = button.getAttribute('data-filter');
-
-          galleryItems.forEach(item => {
-            if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-              item.classList.add('show');
-            } else {
-              item.classList.remove('show');
-            }
-          });
+          activeFilter = button.getAttribute('data-filter');
+          applyGalleryFilter();
         });
       });
+
+      gallery.querySelectorAll('.gallery-video').forEach(attachVideoErrorHandling);
+      applyGalleryFilter();
+      loadUploadedGalleryItems()
+        .then(applyGalleryFilter)
+        .catch(error => console.error('[GALLERY] Gagal memuat upload:', error));
     });
 
     function showUploadForm() {
@@ -2493,39 +1110,8 @@
 
     async function handleUpload(event) {
       event.preventDefault();
-      
-      const fileType = document.getElementById('fileType').value;
-      const file = document.getElementById('fileUpload').files[0];
-      const description = document.getElementById('fileDescription').value;
-      const uploaderName = document.getElementById('uploaderName').value;
-      
-      if (!file) {
-        alert('Silakan pilih file terlebih dahulu');
-        return;
-      }
-
-      // Buat FormData untuk mengirim file
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('type', fileType);
-      formData.append('description', description);
-      formData.append('uploader', uploaderName);
-
-      try {
-        // Di sini Anda perlu menambahkan endpoint server untuk menangani upload
-        // Contoh: const response = await fetch('/api/upload', {
-        //   method: 'POST',
-        //   body: formData
-        // });
-        
-        alert('File berhasil diupload!');
-        hideUploadForm();
-        // Refresh halaman untuk menampilkan file baru
-        location.reload();
-      } catch (error) {
-        console.error('Error uploading file:', error);
-        alert('Gagal mengupload file. Silakan coba lagi.');
-      }
+      alert('Upload melalui website belum tersedia. Kirim/reply media ke bot WhatsApp dengan .uptoforces <kategori> [caption].');
+      hideUploadForm();
     }
 
     // Tutup modal saat klik di luar
@@ -2584,20 +1170,60 @@
   // Sidebar Toggle Script
   const sidebar = document.getElementById('sidebar');
   const sidebarToggle = document.getElementById('sidebarToggle');
-  function toggleSidebar() {
-    sidebar.classList.toggle('active');
-    sidebarToggle.classList.toggle('active');
+  const sidebarClose = document.getElementById('sidebarClose');
+  const navBackdrop = document.getElementById('navBackdrop');
+  function setSidebarOpen(isOpen) {
+    sidebar.classList.toggle('active', isOpen);
+    sidebarToggle.classList.toggle('active', isOpen);
+    sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+    navBackdrop.classList.toggle('active', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
   }
-  sidebarToggle.addEventListener('click', toggleSidebar);
-  // Optional: close sidebar when clicking outside on mobile
+  sidebarToggle.addEventListener('click', () => setSidebarOpen(!sidebar.classList.contains('active')));
+  sidebarClose.addEventListener('click', () => setSidebarOpen(false));
+  navBackdrop.addEventListener('click', () => setSidebarOpen(false));
+  sidebar.querySelectorAll('.sidebar-menu a').forEach(link => {
+    link.addEventListener('click', () => setSidebarOpen(false));
+  });
   document.addEventListener('click', function(event) {
     if (window.innerWidth <= 900 && sidebar.classList.contains('active')) {
       if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
-        sidebar.classList.remove('active');
-        sidebarToggle.classList.remove('active');
+        setSidebarOpen(false);
       }
     }
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && sidebar.classList.contains('active')) {
+      setSidebarOpen(false);
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && sidebar.classList.contains('active')) {
+      setSidebarOpen(false);
+    }
+  });
+  const navSections = document.querySelectorAll('#home, #anggota, #galeri');
+  const navSectionLinks = document.querySelectorAll('[data-nav-section]');
+  if ('IntersectionObserver' in window) {
+    const navObserver = new IntersectionObserver(entries => {
+      const currentSection = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top - window.innerHeight * 0.25) - Math.abs(b.boundingClientRect.top - window.innerHeight * 0.25))[0];
+      if (!currentSection) return;
+
+      navSectionLinks.forEach(link => {
+        const isCurrent = link.getAttribute('href') === `#${currentSection.target.id}`;
+        link.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+
+    navSections.forEach(section => navObserver.observe(section));
+  }
 </script>
 </body>
 </html>
