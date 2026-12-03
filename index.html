@@ -307,17 +307,17 @@
       </div>
       <!-- Video -->
       <div class="item video-item" data-category="video">
-        <video class="gallery-video" preload="none" playsinline controls aria-label="Video kenangan 1">
+        <video class="gallery-video" preload="none" playsinline aria-label="Video kenangan 1">
           <source src="Video/VID-20250609-WA0097.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="item video-item" data-category="video">
-        <video class="gallery-video" preload="none" playsinline controls aria-label="Video kenangan 2">
+        <video class="gallery-video" preload="none" playsinline aria-label="Video kenangan 2">
           <source src="Video/VID-20250610-WA0200.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="item video-item" data-category="video">
-        <video class="gallery-video" preload="none" playsinline controls aria-label="Video kenangan 3">
+        <video class="gallery-video" preload="none" playsinline aria-label="Video kenangan 3">
           <source src="Video/VID-20250610-WA0201.mp4" type="video/mp4" />
         </video>
       </div>
@@ -814,6 +814,17 @@
     </div>
   </div>
 
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau galeri" aria-hidden="true">
+    <button class="gallery-lightbox-close" type="button" aria-label="Tutup media">&times;</button>
+    <div class="gallery-lightbox-content" id="galleryLightboxContent"></div>
+    <div class="gallery-lightbox-actions">
+      <button class="gallery-lightbox-nav" id="galleryPrevious" type="button" aria-label="Media sebelumnya">‹</button>
+      <span class="gallery-lightbox-counter" id="galleryCounter" aria-live="polite"></span>
+      <button class="gallery-lightbox-nav" id="galleryNext" type="button" aria-label="Media berikutnya">›</button>
+      <a class="gallery-lightbox-save" id="gallerySave" href="#" download>Simpan ke perangkat</a>
+    </div>
+  </div>
+
   <script>
     // Background animated balls
     const canvas = document.getElementById('bgCanvas');
@@ -997,6 +1008,143 @@
     document.addEventListener('DOMContentLoaded', function() {
       const filterButtons = document.querySelectorAll('.filter-btn');
       const gallery = document.querySelector('.gallery');
+      const lightbox = document.getElementById('galleryLightbox');
+      const lightboxContent = document.getElementById('galleryLightboxContent');
+      const previousButton = document.getElementById('galleryPrevious');
+      const nextButton = document.getElementById('galleryNext');
+      const counter = document.getElementById('galleryCounter');
+      const saveLink = document.getElementById('gallerySave');
+      let previousFocus = null;
+      let viewerItems = [];
+      let currentViewerIndex = -1;
+      let swipeStart = null;
+      const getMediaSource = media => media instanceof HTMLVideoElement
+        ? media.currentSrc || media.querySelector('source')?.src || media.src
+        : media.currentSrc || media.src;
+      const clearLightboxMedia = () => {
+        const video = lightboxContent.querySelector('video');
+        if (video) {
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+        }
+        lightboxContent.replaceChildren();
+      };
+      const closeLightbox = () => {
+        clearLightboxMedia();
+        lightbox.classList.remove('show');
+        lightbox.setAttribute('aria-hidden', 'true');
+        viewerItems = [];
+        currentViewerIndex = -1;
+        previousFocus?.focus();
+      };
+      const renderLightboxItem = index => {
+        if (!viewerItems.length) return;
+        currentViewerIndex = (index + viewerItems.length) % viewerItems.length;
+        const item = viewerItems[currentViewerIndex];
+        const media = item.querySelector('img, video');
+        if (!media) return;
+        clearLightboxMedia();
+        if (media instanceof HTMLVideoElement) {
+          const video = document.createElement('video');
+          video.controls = true;
+          video.autoplay = false;
+          video.playsInline = true;
+          video.preload = 'metadata';
+          video.src = getMediaSource(media);
+          lightboxContent.replaceChildren(video);
+        } else {
+          const image = document.createElement('img');
+          image.src = getMediaSource(media);
+          image.alt = media.alt || '';
+          lightboxContent.replaceChildren(image);
+        }
+        const mediaUrl = new URL(getMediaSource(media), window.location.href);
+        saveLink.href = mediaUrl.href;
+        saveLink.download = decodeURIComponent(mediaUrl.pathname.split('/').pop() || 'kenangan');
+        counter.textContent = `${currentViewerIndex + 1} / ${viewerItems.length}`;
+      };
+      const openLightbox = item => {
+        previousFocus = document.activeElement;
+        viewerItems = [...gallery.querySelectorAll('.item.show')]
+          .filter(visibleItem => visibleItem.querySelector('img, video'));
+        const initialIndex = viewerItems.indexOf(item);
+        if (initialIndex < 0) return;
+        renderLightboxItem(initialIndex);
+        lightbox.classList.add('show');
+        lightbox.setAttribute('aria-hidden', 'false');
+        lightbox.querySelector('.gallery-lightbox-close').focus();
+      };
+      const showAdjacentMedia = direction => renderLightboxItem(currentViewerIndex + direction);
+
+      gallery.querySelectorAll('.item').forEach(item => {
+        const media = item.querySelector('img, video');
+        if (!media) return;
+        item.tabIndex = 0;
+        item.setAttribute('role', 'button');
+        item.setAttribute('aria-label', media.alt || media.getAttribute('aria-label') || 'Buka media galeri');
+      });
+      gallery.addEventListener('click', event => {
+        const item = event.target.closest('.item');
+        if (!item || !gallery.contains(item) || !item.classList.contains('show')) return;
+        const media = item.querySelector('img, video');
+        if (media) {
+          item.focus();
+          openLightbox(item);
+        }
+      });
+      gallery.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const item = event.target.closest('.item');
+        if (!item || !item.classList.contains('show')) return;
+        const media = item.querySelector('img, video');
+        if (!media) return;
+        event.preventDefault();
+        openLightbox(item);
+      });
+      previousButton.addEventListener('click', () => showAdjacentMedia(-1));
+      nextButton.addEventListener('click', () => showAdjacentMedia(1));
+      lightbox.addEventListener('touchstart', event => {
+        const touch = event.changedTouches[0];
+        const video = event.target instanceof Element ? event.target.closest('video') : null;
+        const videoRect = video?.getBoundingClientRect();
+        swipeStart = {
+          x: touch.clientX,
+          y: touch.clientY,
+          onVideoControls: Boolean(videoRect && touch.clientY >= videoRect.bottom - 72)
+        };
+      }, { passive: true });
+      lightbox.addEventListener('touchend', event => {
+        if (!swipeStart) return;
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - swipeStart.x;
+        const deltaY = touch.clientY - swipeStart.y;
+        if (!swipeStart.onVideoControls && Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          showAdjacentMedia(deltaX < 0 ? 1 : -1);
+        }
+        swipeStart = null;
+      }, { passive: true });
+      lightbox.addEventListener('touchcancel', () => {
+        swipeStart = null;
+      }, { passive: true });
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox || event.target.closest('.gallery-lightbox-close')) {
+          closeLightbox();
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (!lightbox.classList.contains('show')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showAdjacentMedia(-1);
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showAdjacentMedia(1);
+        }
+      });
+
       let activeFilter = null;
 
       const applyGalleryFilter = () => {
@@ -1060,6 +1208,9 @@
             ? 'item uploaded-gallery-item video-item'
             : 'item uploaded-gallery-item';
           item.dataset.category = upload.category;
+          item.tabIndex = 0;
+          item.setAttribute('role', 'button');
+          item.setAttribute('aria-label', categoryLabels[upload.category]);
           const mediaFrame = document.createElement('div');
           mediaFrame.className = 'uploaded-gallery-media';
 
@@ -1068,7 +1219,7 @@
             video.className = 'gallery-video';
             video.preload = 'none';
             video.playsInline = true;
-            video.controls = true;
+            video.controls = false;
             video.setAttribute('aria-label', categoryLabels[upload.category]);
             const source = document.createElement('source');
             source.src = upload.path;
@@ -1084,10 +1235,7 @@
             mediaFrame.appendChild(image);
           }
 
-          const category = document.createElement('span');
-          category.className = 'gallery-category';
-          category.textContent = categoryLabels[upload.category];
-          item.append(mediaFrame, category);
+          item.appendChild(mediaFrame);
           if (isVideo) attachVideoErrorHandling(mediaFrame.querySelector('.gallery-video'));
           gallery.appendChild(item);
         });

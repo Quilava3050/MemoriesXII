@@ -8,6 +8,7 @@ Website ini dibuat untuk mengabadikan momen-momen indah, foto, video, dan kenang
 
 ## ✨ Fitur Utama
 - **Galeri Foto & Video**: Kumpulan foto dan video kenangan, lengkap dengan kategori (Cewe, Cowo, Together, Bromo, Random, Sigma, Bonus, dll).
+- **Pratinjau galeri**: Buka foto atau video dalam popup, geser atau gunakan tombol untuk berpindah media, dan simpan file ke perangkat. Tampilan galeri mobile menggunakan dua kolom tanpa caption media.
 - **Upload otomatis**: Bot WhatsApp menambah file media dan entri `gallery.json`; situs menampilkan unggahan di filter kategori yang sesuai setelah deployment.
 - **Filter Galeri**: Pilih kategori untuk melihat koleksi sesuai tema.
 - **Profil Anggota**: Lihat daftar anggota kelas beserta foto absen.
