@@ -2612,4 +2612,557 @@
         padding: 0 0.25rem;
       }
     }
+
+    .members-section .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .members-intro {
+      margin: 0.4rem 0 0;
+      color: rgba(244, 247, 249, 0.64);
+      font-size: 0.92rem;
+    }
+
+    .members-view-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 0.55rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .members-view-button {
+      min-height: 2.65rem;
+      padding: 0.62rem 1.1rem;
+      border: 1px solid rgba(145, 221, 242, 0.28);
+      border-radius: 999px;
+      background: rgba(145, 221, 242, 0.04);
+      color: var(--text-dark);
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .members-view-button:hover,
+    .members-view-button.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg-dark);
+    }
+
+    .members-grid-view[hidden],
+    .classroom-view[hidden] {
+      display: none !important;
+    }
+
+    .members-section .members-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: clamp(0.55rem, 1.4vw, 1.15rem);
+      width: 100%;
+      min-width: 0;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    .school-directory {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto 3rem;
+    }
+
+    .school-directory-heading,
+    .student-directory {
+      margin-bottom: 1.3rem;
+      text-align: center;
+    }
+
+    .school-directory-heading h3,
+    .student-directory-title {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+      font-weight: 600;
+    }
+
+    .school-directory-heading p,
+    .student-directory-intro {
+      margin: 0.4rem 0 0;
+      color: rgba(244, 247, 249, 0.62);
+      font-size: 0.88rem;
+    }
+
+    .principal-profile {
+      width: min(100%, 230px);
+      margin: 0 auto 1.6rem;
+      padding: 1rem;
+      border: 1px solid rgba(244, 202, 82, 0.38);
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(244, 202, 82, 0.1), rgba(8, 13, 19, 0.64));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .faculty-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: 2px solid rgba(145, 221, 242, 0.3);
+      border-radius: 15px;
+      object-fit: cover;
+      object-position: center 35%;
+      background: rgba(8, 13, 19, 0.5);
+    }
+
+    .principal-profile img {
+      border-color: rgba(244, 202, 82, 0.72);
+    }
+
+    .faculty-card h4 {
+      margin: 0.65rem 0 0.2rem;
+      color: var(--text-dark);
+      font-size: clamp(0.75rem, 1vw, 0.95rem);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .faculty-card p {
+      margin: 0;
+      color: var(--accent-blue);
+      font-size: clamp(0.65rem, 0.82vw, 0.78rem);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .principal-profile h4 {
+      font-size: 1rem;
+    }
+
+    .principal-profile p {
+      color: var(--accent);
+      font-size: 0.82rem;
+    }
+
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: clamp(0.7rem, 1.5vw, 1.25rem);
+      align-items: start;
+    }
+
+    .faculty-grid .faculty-card {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .student-directory {
+      margin-bottom: 1.2rem;
+    }
+
+    .student-directory-title {
+      color: var(--text-dark);
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+    }
+
+    .members-section .member-item {
+      min-width: 0;
+      flex: initial;
+      text-align: center;
+    }
+
+    .members-section .member-item:nth-child(31) {
+      grid-column-start: 3;
+    }
+
+    .members-section .member-image {
+      display: block;
+      width: min(100%, 132px);
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0 auto 0.55rem;
+      border: 2px solid rgba(244, 202, 82, 0.75);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .members-section .member-name {
+      overflow-wrap: anywhere;
+      margin: 0.35rem 0 0.15rem;
+      color: var(--text-dark);
+      font-size: clamp(0.62rem, 0.85vw, 0.84rem);
+      line-height: 1.35;
+    }
+
+    .members-section .member-number {
+      color: var(--accent-blue);
+      font-size: clamp(0.56rem, 0.72vw, 0.7rem);
+    }
+
+    .classroom-view {
+      max-width: 1320px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .classroom-view.is-entering {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .classroom-front {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.25rem minmax(120px, 190px) minmax(120px, 1fr) 3.25rem;
+      align-items: center;
+      gap: clamp(0.7rem, 2vw, 1.6rem);
+      width: min(100%, 720px);
+      min-height: 190px;
+      margin: 0 auto 1.2rem;
+      padding: 1.2rem 1.4rem;
+      overflow: hidden;
+      border: 1px solid rgba(145, 221, 242, 0.2);
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(145, 221, 242, 0.1), transparent 60%),
+        rgba(8, 13, 19, 0.72);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.04), 0 14px 36px rgba(0, 0, 0, 0.16);
+    }
+
+    .classroom-roman {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      color: rgba(145, 221, 242, 0.075);
+      font-size: clamp(8rem, 25vw, 17rem);
+      font-weight: 700;
+      line-height: 0.8;
+      letter-spacing: -0.08em;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .classroom-nav,
+    .teacher-portrait,
+    .classroom-front-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .classroom-nav {
+      display: grid;
+      width: 3rem;
+      height: 3rem;
+      place-items: center;
+      border: 1px solid rgba(244, 202, 82, 0.45);
+      border-radius: 50%;
+      background: rgba(8, 11, 16, 0.72);
+      color: var(--accent);
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .classroom-nav:hover {
+      background: rgba(244, 202, 82, 0.14);
+      transform: scale(1.05);
+    }
+
+    .teacher-portrait {
+      display: grid;
+      width: min(100%, 170px);
+      aspect-ratio: 3 / 4;
+      place-items: center;
+      justify-self: center;
+      overflow: hidden;
+      border: 1px solid rgba(145, 221, 242, 0.35);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(145, 221, 242, 0.13), rgba(244, 202, 82, 0.08));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .teacher-photo-placeholder {
+      color: rgba(244, 247, 249, 0.68);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .teacher-photo-placeholder strong {
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .teacher-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .teacher-photo[hidden],
+    .teacher-photo-placeholder[hidden] {
+      display: none;
+    }
+
+    .classroom-front-label {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .classroom-front-label span {
+      color: var(--accent-blue);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .classroom-teacher-identity {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .classroom-front-label .classroom-teacher-subject {
+      padding: 0.22rem 0.45rem;
+      border: 1px solid rgba(244, 202, 82, 0.35);
+      border-radius: 999px;
+      background: rgba(244, 202, 82, 0.08);
+      color: var(--accent);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+
+    .classroom-front-label strong {
+      color: var(--text-dark);
+      font-size: clamp(1.05rem, 2.8vw, 1.55rem);
+      font-weight: 500;
+    }
+
+    .classroom-guide {
+      margin: 0 0 1rem;
+      color: rgba(244, 247, 249, 0.55);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .classroom-seating {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(0.55rem, 1.4vw, 1.15rem);
+      padding: 1rem;
+      border: 1px solid rgba(145, 221, 242, 0.14);
+      border-radius: 20px;
+      background:
+        linear-gradient(rgba(145, 221, 242, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(145, 221, 242, 0.035) 1px, transparent 1px),
+        rgba(8, 13, 19, 0.42);
+      background-size: 24px 24px;
+    }
+
+    .classroom-column {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .classroom-desk {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.3rem;
+      min-height: 94px;
+      padding: 0.45rem;
+      border: 1px solid rgba(145, 221, 242, 0.24);
+      border-radius: 13px;
+      background: rgba(17, 26, 34, 0.88);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+      animation: classroom-desk-enter 0.38s both;
+    }
+
+    .classroom-column:nth-child(2) .classroom-desk {
+      animation-delay: 0.05s;
+    }
+
+    .classroom-column:nth-child(3) .classroom-desk {
+      animation-delay: 0.1s;
+    }
+
+    .classroom-column:nth-child(4) .classroom-desk {
+      animation-delay: 0.15s;
+    }
+
+    .classroom-desk-single {
+      grid-template-columns: 1fr;
+    }
+
+    .classroom-student {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 0.32rem;
+      min-width: 0;
+      padding: 0.25rem 0.1rem;
+      color: var(--text-dark);
+      font-size: clamp(0.58rem, 0.8vw, 0.74rem);
+      line-height: 1.25;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .classroom-student + .classroom-student {
+      border-left: 1px solid rgba(145, 221, 242, 0.14);
+    }
+
+    .classroom-student img {
+      width: clamp(30px, 4vw, 46px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(244, 202, 82, 0.55);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .classroom-empty {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 2rem 1rem;
+      color: rgba(244, 247, 249, 0.65);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @keyframes classroom-desk-enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .members-section .members-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .members-section .member-item:nth-child(31) {
+        grid-column-start: auto;
+      }
+
+      .faculty-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .members-section .members-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem 0.65rem;
+      }
+
+      .members-section .member-item:nth-child(35) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 150px);
+      }
+
+      .faculty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 0.7rem;
+      }
+
+      .principal-profile {
+        width: min(100%, 200px);
+      }
+
+      .members-section .member-image {
+        width: min(100%, 150px);
+      }
+
+      .members-section .member-name {
+        font-size: 0.78rem;
+      }
+
+      .members-section .member-number {
+        font-size: 0.68rem;
+      }
+
+      .members-view-toggle {
+        gap: 0.4rem;
+      }
+
+      .members-view-button {
+        padding: 0.58rem 0.85rem;
+        font-size: 0.8rem;
+      }
+
+      .classroom-front {
+        grid-template-columns: 2.5rem minmax(82px, 0.8fr) minmax(90px, 1fr) 2.5rem;
+        gap: 0.45rem;
+        min-height: 142px;
+        padding: 0.8rem 0.45rem;
+      }
+
+      .classroom-nav {
+        width: 2.35rem;
+        height: 2.35rem;
+        font-size: 1.7rem;
+      }
+
+      .teacher-portrait {
+        border-radius: 12px;
+      }
+
+      .teacher-photo-placeholder {
+        font-size: 0.68rem;
+      }
+
+      .classroom-front-label span {
+        font-size: 0.55rem;
+      }
+
+      .classroom-front-label strong {
+        font-size: 0.95rem;
+      }
+
+      .classroom-seating {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+        padding: 0.55rem;
+        background-size: 18px 18px;
+      }
+
+      .classroom-desk {
+        min-height: 88px;
+        padding: 0.3rem;
+      }
+
+      .classroom-student {
+        gap: 0.25rem;
+        font-size: 0.63rem;
+      }
+
+      .classroom-student img {
+        width: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .classroom-view,
+      .classroom-view.is-entering,
+      .classroom-desk {
+        animation: none;
+        transition: none;
+      }
+    }
   \n

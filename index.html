@@ -136,18 +136,50 @@
 
   <section id="anggota" class="members-section">
     <div class="section-header">
-      <h2>Anggota Kelas</h2>
-      <div class="scroll-hint">
-        <span>Geser ke samping</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M12 5l7 7-7 7"></path>
-        </svg>
-      </div>
+      <h2>Daftar Pahlawan dan Pejuang</h2>
+      <p class="members-intro">Kenali 35 teman seperjalanan kita.</p>
     </div>
-    <div class="members-scroll-container">
-      <div class="members-grid">
-        <!-- Member items will be added here -->
+
+    <div class="members-view-toggle" role="group" aria-label="Tampilan anggota kelas">
+      <button class="members-view-button active" type="button" data-members-view="grid" aria-pressed="true">Anggota</button>
+      <button class="members-view-button" type="button" data-members-view="classroom" aria-pressed="false">Lihat Denah Kelas</button>
+    </div>
+
+    <div class="members-grid-view" id="membersGridView">
+      <section class="school-directory" aria-labelledby="schoolDirectoryTitle">
+        <div class="school-directory-heading">
+          <h3 id="schoolDirectoryTitle">Kepala Sekolah & Guru</h3>
+          <p>Terima kasih atas bimbingan dan ilmu yang telah diberikan.</p>
+        </div>
+        <div class="principal-card" id="principalCard"></div>
+        <div class="faculty-grid" id="facultyGrid"></div>
+      </section>
+      <div class="student-directory">
+        <h3 class="student-directory-title">Daftar Pahlawan dan Pejuang</h3>
+        <p class="student-directory-intro">Kenali 35 teman seperjalanan kita.</p>
       </div>
+      <div class="members-grid"></div>
+    </div>
+
+    <div class="classroom-view" id="classroomView" hidden>
+      <div class="classroom-front">
+        <span class="classroom-roman" id="classroomRoman" aria-hidden="true">XII</span>
+        <button class="classroom-nav classroom-nav-previous" id="previousClassroom" type="button" aria-label="Lihat tingkat sebelumnya">‹</button>
+        <div class="teacher-portrait" id="teacherPortrait">
+          <div class="teacher-photo-placeholder" id="teacherPhotoPlaceholder">Foto guru<br>menyusul</div>
+          <img class="teacher-photo" id="teacherPhoto" alt="" hidden />
+        </div>
+        <div class="classroom-front-label">
+          <div class="classroom-teacher-identity">
+            <span id="teacherNameLabel">Bu Syarofa</span>
+            <small class="classroom-teacher-subject" id="teacherSubjectLabel">Kimia</small>
+          </div>
+          <strong id="teacherClassLabel">Wali Kelas XII</strong>
+        </div>
+        <button class="classroom-nav classroom-nav-next" id="nextClassroom" type="button" aria-label="Lihat tingkat berikutnya">›</button>
+      </div>
+      <p class="classroom-guide">Tekan tombol untuk melihat wali kelas X, XI, dan XII.</p>
+      <div class="classroom-seating" id="classroomSeating" aria-live="polite"></div>
     </div>
   </section>
 
@@ -871,72 +903,259 @@
       animationFrameId = requestAnimationFrame(animateBalls);
     }
 
-    // Generate and manage member items
-    const membersGrid = document.querySelector('.members-grid');
-    if (membersGrid) {
-      // Clear any existing content
-      membersGrid.innerHTML = '';
-      
-      // Create member items
-      for (let i = 1; i <= 35; i++) {
-        const memberNumber = i.toString().padStart(2, '0');
-        const memberNames = [
-          "Adrian Mahmuda",
-          "Ahmad Aqil Junaedi",
-          "Ahmad Fauzan",
-          "Ainaya Usova Kamila",
-          "Alia Dwiriani",
-          "Alya Nurul Fauziah",
-          "Azillia Syifa Fauziah",
-          "Azka Kamilah",
-          "Deril Syahputra",
-          "Dhieka Ananda Aquila",
-          "Dian Syarifah Ramadhani",
-          "Dita Ayu Aditia",
-          "Febi Putri Riyadi",
-          "Firda",
-          "Handi Novaldi",
-          "Hisyam Apriandi",
-          "Ikhsan Fadhillah",
-          "Iman Rahmawan Gozalli",
-          "Irwan",
-          "Krisna Yudhistira",
-          "Luvita Sofia Zahra",
-          "M. Farel Baehaki",
-          "M. Reyhan",
-          "M. Syarif Hidayatullah",
-          "M. Azzam Albari",
-          "Naila Maulidia",
-          "Nova Dwiaryanti",
-          "Rifdan Avsiandi",
-          "Salma Agustin",
-          "Salsabila Azzahra",
-          "Sayyidatina",
-          "Sumayah Asy Syahidah",
-          "Taufan Indra Pratama",
-          "Wisnu Riza Ulil Amri",
-          "Ziljian Andika Wahyudi"
-        ];
-        const memberItem = document.createElement('div');
-        memberItem.className = 'member-item';
-        memberItem.innerHTML = `
-          <img loading="lazy" decoding="async" src="anggota/${memberNumber}.JPG" alt="${memberNames[i-1]}" class="member-image">
-          <div class="member-name">${memberNames[i-1]}</div>
-          <div class="member-number">Absen ${i}</div>
-        `;
-        membersGrid.appendChild(memberItem);
-      }
+    const members = [
+      { name: "Adrian Mahmuda", aliases: ["adrian"] },
+      { name: "Ahmad Aqil Junaedi", aliases: ["aqil"] },
+      { name: "Ahmad Fauzan", aliases: ["fauzan"] },
+      { name: "Ainaya Usova Kamila", aliases: ["ainaya"] },
+      { name: "Alia Dwiriani", aliases: ["alia"] },
+      { name: "Alya Nurul Fauziah", aliases: ["alya"] },
+      { name: "Azillia Syifa Fauziah", aliases: ["azilia", "azillia"] },
+      { name: "Azka Kamilah", aliases: ["azka"] },
+      { name: "Deril Syahputra", aliases: ["deril"] },
+      { name: "Dhieka Ananda Aquila", aliases: ["dhieka"] },
+      { name: "Dian Syarifah Ramadhani", aliases: ["dian"] },
+      { name: "Dita Ayu Aditia", aliases: ["dita"] },
+      { name: "Febi Putri Riyadi", aliases: ["febi"] },
+      { name: "Firda", aliases: ["firda"] },
+      { name: "Handi Novaldi", aliases: ["handi"] },
+      { name: "Hisyam Apriandi", aliases: ["hisyam"] },
+      { name: "Ikhsan Fadhillah", aliases: ["ikhsan"] },
+      { name: "Iman Rahmawan Gozalli", aliases: ["iman"] },
+      { name: "Irwan", aliases: ["irwan"] },
+      { name: "Krisna Yudhistira", aliases: ["krisna"] },
+      { name: "Luvita Sofia Zahra", aliases: ["luvita"] },
+      { name: "M. Farel Baehaki", aliases: ["farel"] },
+      { name: "M. Reyhan", aliases: ["reyhan"] },
+      { name: "M. Syarif Hidayatullah", aliases: ["syarif"] },
+      { name: "M. Azzam Albari", aliases: ["azzam"] },
+      { name: "Naila Maulidia", aliases: ["naila"] },
+      { name: "Nova Dwiaryanti", aliases: ["nova"] },
+      { name: "Rifdan Avsiandi", aliases: ["rifdan"] },
+      { name: "Salma Agustin", aliases: ["salma"] },
+      { name: "Salsabila Azzahra", aliases: ["salsa"] },
+      { name: "Sayyidatina", aliases: ["tina"] },
+      { name: "Sumayah Asy Syahidah", aliases: ["sumayah"] },
+      { name: "Taufan Indra Pratama", aliases: ["taufan", "tauan"] },
+      { name: "Wisnu Riza Ulil Amri", aliases: ["wisnu"] },
+      { name: "Ziljian Andika Wahyudi", aliases: ["ziljian"] }
+    ];
+    const normalizeMemberAlias = alias => alias.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const membersByAlias = new Map();
+    members.forEach((member, index) => {
+      member.attendance = index + 1;
+      member.aliases.forEach(alias => membersByAlias.set(normalizeMemberAlias(alias), member));
+    });
 
-      // Track user interaction
-      const scrollContainer = document.querySelector('.members-scroll-container');
-      const scrollHint = document.querySelector('.scroll-hint');
-      
-      if (scrollHint) {
-        scrollContainer.addEventListener('scroll', () => {
-          scrollHint.style.opacity = '0.5';
-          setTimeout(() => scrollHint.remove(), 1000);
+    const membersGrid = document.querySelector('.members-grid');
+    const membersGridView = document.getElementById('membersGridView');
+    const classroomView = document.getElementById('classroomView');
+    if (membersGrid && membersGridView && classroomView) {
+      const schoolPrincipal = {
+        name: "H. Fahad Marzuki Nur",
+        role: "Kepala Sekolah",
+        image: "H. Fahad Marzuki Nur - Kepala Sekolah.jpg"
+      };
+      const facultyMembers = [
+        { name: "Annisa Nur Amalia, S.Pd", role: "Wali Kelas XI | Biologi & Fisika", image: "ANNISA NUR AMALIA,S.Pd - Biologi & Fisika.jpeg" },
+        { name: "Asep Saefulloh", role: "Pembina OSIS", image: "ASEP SAEFULLOH - Pembina Osis.jpg" },
+        { name: "Dra. Elviera", role: "Geografi", image: "DRA.ELVIERA - Geografi.jpg" },
+        { name: "Fadli Al Faqih, S.Pd", role: "Akidah Akhlak", image: "FADLI AL FAQIH,S.Pd - Akidah Akhlak.jpg" },
+        { name: "Finny Annisa S", role: "TIK", image: "FINNY ANNISA S - TIK.jpeg" },
+        { name: "H. Mad Ali Ruhiyat, S.Pd", role: "SKI", image: "H.MAD ALI RUHIYAT,S.Pd - SKI.jpg" },
+        { name: "H. Muhammad Qistilani, S.Pd", role: "Alqur'an Hadits", image: "H.MUHAMMAD QISTILANI,S.Pd - Alqur'an Hadits.jpg" },
+        { name: "Hj. Nur Eliah Suparti, S.Ag, M.Pd", role: "Bahasa Indonesia", image: "HJ.NUR ELIAH SUPARTI,S.Ag,M.Pd - B.Indonesia.jpg" },
+        { name: "Moh. Hilal Pramono, S.Pd, M.IK", role: "Bahasa Inggris", image: "MOH.HILAL PRAMONO,S.Pd,M.IK - B.Inggris.jpg" },
+        { name: "Muhammad Surya", role: "Seni Musik", image: "MUHAMMAD SURYA - Seni Musik.jpg" },
+        { name: "Nawangsih, S.Pd", role: "Wali Kelas X | Matematika", image: "NAWANGSIH,S.Pd - Matematika.jpg" },
+        { name: "Nia Albania, S.Pd", role: "PKN", image: "NIA ALBANIA,S.Pd - PKN.jpg" },
+        { name: "Siti Rohmah", role: "Sosiologi", image: "SITI ROHMAH - Sosiologi.jpeg" },
+        { name: "Sri Mulyanti, S.E", role: "Ekonomi", image: "SRI MULYANTI,S.E - Ekonomi.jpg" },
+        { name: "Syarofah Farasati", role: "Wali Kelas XII | Kimia", image: "SYAROFAH FARASATI - Kimia.jpeg" },
+        { name: "Sahroni, M.Pd", role: "Sejarah", image: "Sahroni M. pd - Sejarah.jpg" }
+      ];
+      const createFacultyCard = (person, className) => {
+        const card = document.createElement('article');
+        card.className = className;
+
+        const image = document.createElement('img');
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.src = `guru/${person.image}`;
+        image.alt = person.name;
+
+        const name = document.createElement('h4');
+        name.textContent = person.name;
+
+        const role = document.createElement('p');
+        role.textContent = person.role;
+
+        card.append(image, name, role);
+        return card;
+      };
+      const principalCard = document.getElementById('principalCard');
+      const facultyGrid = document.getElementById('facultyGrid');
+      if (principalCard && facultyGrid) {
+        principalCard.appendChild(createFacultyCard(schoolPrincipal, 'faculty-card principal-profile'));
+        facultyMembers.forEach(person => {
+          facultyGrid.appendChild(createFacultyCard(person, 'faculty-card'));
         });
       }
+
+      members.forEach((member, index) => {
+        const attendance = String(member.attendance).padStart(2, '0');
+        const memberItem = document.createElement('article');
+        memberItem.className = 'member-item';
+
+        const image = document.createElement('img');
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.src = `anggota/${attendance}.JPG`;
+        image.alt = member.name;
+        image.className = 'member-image';
+
+        const name = document.createElement('div');
+        name.className = 'member-name';
+        name.textContent = member.name;
+
+        const number = document.createElement('div');
+        number.className = 'member-number';
+        number.textContent = `Absen ${index + 1}`;
+
+        memberItem.append(image, name, number);
+        membersGrid.appendChild(memberItem);
+      });
+
+      const seatingColumns = [
+        [
+          ["azka", "dita"],
+          ["luvita", "febi"],
+          ["naila", "salma"],
+          ["tina", "salsa"]
+        ],
+        [
+          ["firda", "azilia"],
+          ["nova", "alya"],
+          ["ainaya", "sumayah"],
+          ["dian", "alia"]
+        ],
+        [
+          ["rifdan", "handi"],
+          ["wisnu", "krisna"],
+          ["hisyam", "deril"],
+          ["fauzan", "adrian"],
+          ["reyhan"]
+        ],
+        [
+          ["iman", "azzam"],
+          ["farel", "ikhsan"],
+          ["dhieka", "ziljian"],
+          ["irwan", "taufan"],
+          ["syarif", "aqil"]
+        ]
+      ];
+      const romanNumerals = ["X", "XI", "XII"];
+      const teacherImages = {
+        X: "guru/NAWANGSIH,S.Pd - Matematika.jpg",
+        XI: "guru/ANNISA NUR AMALIA,S.Pd - Biologi & Fisika.jpeg",
+        XII: "guru/SYAROFAH FARASATI - Kimia.jpeg"
+      };
+      const teacherNames = { X: "Bu Nawang", XI: "Bu Anisa", XII: "Bu Syarofa" };
+      const teacherSubjects = { X: "Matematika", XI: "Biologi & Fisika", XII: "Kimia" };
+      let selectedClassIndex = 2;
+
+      const renderClassroom = () => {
+        const grade = romanNumerals[selectedClassIndex];
+        const roman = document.getElementById('classroomRoman');
+        const label = document.getElementById('teacherClassLabel');
+        const teacherName = document.getElementById('teacherNameLabel');
+        const teacherSubject = document.getElementById('teacherSubjectLabel');
+        const photo = document.getElementById('teacherPhoto');
+        const photoPlaceholder = document.getElementById('teacherPhotoPlaceholder');
+        const seating = document.getElementById('classroomSeating');
+
+        roman.textContent = grade;
+        teacherName.textContent = teacherNames[grade];
+        teacherSubject.textContent = teacherSubjects[grade];
+        label.textContent = `Wali Kelas ${grade}`;
+        seating.replaceChildren();
+
+        const imagePath = teacherImages[grade];
+        if (imagePath) {
+          photo.src = imagePath;
+          photo.alt = `Guru kelas ${grade}`;
+          photo.hidden = false;
+          photoPlaceholder.hidden = true;
+        } else {
+          photo.removeAttribute('src');
+          photo.hidden = true;
+          photoPlaceholder.hidden = false;
+          photoPlaceholder.innerHTML = `Foto guru kelas<br><strong>${grade}</strong><br>menyusul`;
+        }
+
+        seatingColumns.forEach((column, columnIndex) => {
+          const columnElement = document.createElement('div');
+          columnElement.className = 'classroom-column';
+          columnElement.setAttribute('aria-label', `Barisan ${columnIndex + 1}`);
+
+          column.forEach(pair => {
+            const desk = document.createElement('div');
+            desk.className = pair.length === 1 ? 'classroom-desk classroom-desk-single' : 'classroom-desk';
+
+            pair.forEach(alias => {
+              const member = membersByAlias.get(normalizeMemberAlias(alias));
+              if (!member) {
+                console.error(`[CLASSROOM] Nama murid tidak ditemukan: ${alias}`);
+                return;
+              }
+
+              const student = document.createElement('div');
+              student.className = 'classroom-student';
+              const image = document.createElement('img');
+              image.loading = 'lazy';
+              image.decoding = 'async';
+              image.src = `anggota/${String(member.attendance).padStart(2, '0')}.JPG`;
+              image.alt = '';
+              const name = document.createElement('span');
+              name.textContent = member.name;
+              student.append(image, name);
+              desk.appendChild(student);
+            });
+
+            columnElement.appendChild(desk);
+          });
+
+          seating.appendChild(columnElement);
+        });
+      };
+
+      document.querySelectorAll('[data-members-view]').forEach(button => {
+        button.addEventListener('click', () => {
+          const showClassroom = button.dataset.membersView === 'classroom';
+          document.querySelectorAll('[data-members-view]').forEach(viewButton => {
+            const selected = viewButton === button;
+            viewButton.classList.toggle('active', selected);
+            viewButton.setAttribute('aria-pressed', String(selected));
+          });
+          membersGridView.hidden = showClassroom;
+          classroomView.hidden = !showClassroom;
+          if (showClassroom) {
+            renderClassroom();
+            classroomView.classList.remove('is-entering');
+            requestAnimationFrame(() => classroomView.classList.add('is-entering'));
+          }
+        });
+      });
+
+      const changeClassroom = direction => {
+        selectedClassIndex = (selectedClassIndex + direction + romanNumerals.length) % romanNumerals.length;
+        renderClassroom();
+        classroomView.classList.remove('is-entering');
+        requestAnimationFrame(() => classroomView.classList.add('is-entering'));
+      };
+      document.getElementById('previousClassroom').addEventListener('click', () => changeClassroom(-1));
+      document.getElementById('nextClassroom').addEventListener('click', () => changeClassroom(1));
+      renderClassroom();
     }
 
     if (!prefersReducedMotion) animateBalls();

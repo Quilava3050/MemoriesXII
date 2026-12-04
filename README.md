@@ -12,6 +12,8 @@ Website ini dibuat untuk mengabadikan momen-momen indah, foto, video, dan kenang
 - **Upload otomatis**: Bot WhatsApp menambah file media dan entri `gallery.json`; situs menampilkan unggahan di filter kategori yang sesuai setelah deployment.
 - **Filter Galeri**: Pilih kategori untuk melihat koleksi sesuai tema.
 - **Profil Anggota**: Lihat daftar anggota kelas beserta foto absen.
+- **Direktori Guru & Anggota**: Foto kepala sekolah ditampilkan di tengah di atas jajaran guru, lalu diikuti grid 35 anggota kelas dengan lima anggota terakhir di tengah.
+- **Denah Kelas**: Lihat denah tempat duduk yang sama untuk kelas X, XI, dan XII, dengan foto wali kelas masing-masing pada navigasi tingkat kelas.
 - **Saran & Masukan**: Kirimkan saran atau pesan melalui WhatsApp, Instagram, atau TikTok.
 - **Tampilan Modern & Responsive**: Desain elegan, nyaman di HP maupun PC.
 
