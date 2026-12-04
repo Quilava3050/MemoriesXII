@@ -30,6 +30,8 @@
   <link rel="preconnect" href="https://files.catbox.moe" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <script src="supabase-config.js"></script>
+  <script defer src="gallery-layout-editor.js"></script>
 
 </head>
 <body>
@@ -135,10 +137,14 @@
   </section>
 
   <section id="anggota" class="members-section">
-    <div class="section-header">
-      <h2>Daftar Pahlawan dan Pejuang</h2>
-      <p class="members-intro">Kenali 35 teman seperjalanan kita.</p>
-    </div>
+    <section class="school-directory" aria-labelledby="schoolDirectoryTitle">
+      <div class="school-directory-heading">
+        <h3 id="schoolDirectoryTitle">Daftar Pahlawan</h3>
+      </div>
+      <div class="principal-card" id="principalCard"></div>
+      <div class="faculty-grid" id="facultyGrid"></div>
+      <p class="school-directory-thanks">Terima kasih atas bimbingan dan ilmu yang telah diberikan.</p>
+    </section>
 
     <div class="members-view-toggle" role="group" aria-label="Tampilan anggota kelas">
       <button class="members-view-button active" type="button" data-members-view="grid" aria-pressed="true">Anggota</button>
@@ -146,16 +152,8 @@
     </div>
 
     <div class="members-grid-view" id="membersGridView">
-      <section class="school-directory" aria-labelledby="schoolDirectoryTitle">
-        <div class="school-directory-heading">
-          <h3 id="schoolDirectoryTitle">Kepala Sekolah & Guru</h3>
-          <p>Terima kasih atas bimbingan dan ilmu yang telah diberikan.</p>
-        </div>
-        <div class="principal-card" id="principalCard"></div>
-        <div class="faculty-grid" id="facultyGrid"></div>
-      </section>
       <div class="student-directory">
-        <h3 class="student-directory-title">Daftar Pahlawan dan Pejuang</h3>
+        <h3 class="student-directory-title">Daftar Pejuang</h3>
         <p class="student-directory-intro">Kenali 35 teman seperjalanan kita.</p>
       </div>
       <div class="members-grid"></div>
@@ -200,6 +198,27 @@
       <button class="filter-btn" data-filter="film">Film</button>
       <button class="filter-btn" data-filter="sigma">Sigma Human</button>
     </div>
+
+    <div class="gallery-layout-toolbar">
+      <button class="gallery-layout-toggle" id="galleryLayoutToggle" type="button" aria-expanded="false" aria-controls="galleryLayoutPanel">Atur susunan galeri</button>
+    </div>
+    <section class="gallery-layout-panel" id="galleryLayoutPanel" aria-label="Pengaturan susunan galeri" hidden>
+      <p class="gallery-layout-panel-title">Atur urutan media per kategori</p>
+      <p class="gallery-layout-setup" id="galleryLayoutSetup" hidden>Hubungkan URL proyek dan publishable key Supabase di <code>supabase-config.js</code> untuk mengaktifkan editor.</p>
+      <form class="gallery-layout-login" id="galleryLayoutLogin">
+        <label for="galleryEditorEmail">Email editor</label>
+        <div class="gallery-layout-login-row">
+          <input id="galleryEditorEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+          <button class="gallery-layout-action" type="submit">Kirim tautan masuk</button>
+        </div>
+      </form>
+      <div class="gallery-layout-actions" id="galleryLayoutActions" hidden>
+        <p class="gallery-layout-hint" id="galleryLayoutHint"></p>
+        <button class="gallery-layout-action" id="saveGalleryLayout" type="button" disabled>Simpan urutan kategori</button>
+        <button class="gallery-layout-logout" id="logoutGalleryLayout" type="button">Keluar editor</button>
+      </div>
+      <p class="gallery-layout-status" id="galleryLayoutStatus" role="status" aria-live="polite"></p>
+    </section>
 
     <div class="gallery">
       <div class="item" data-category="all">
@@ -950,6 +969,7 @@
     const membersGrid = document.querySelector('.members-grid');
     const membersGridView = document.getElementById('membersGridView');
     const classroomView = document.getElementById('classroomView');
+    const schoolDirectory = document.querySelector('.school-directory');
     if (membersGrid && membersGridView && classroomView) {
       const schoolPrincipal = {
         name: "H. Fahad Marzuki Nur",
@@ -1138,6 +1158,7 @@
             viewButton.setAttribute('aria-pressed', String(selected));
           });
           membersGridView.hidden = showClassroom;
+          schoolDirectory.hidden = showClassroom;
           classroomView.hidden = !showClassroom;
           if (showClassroom) {
             renderClassroom();
@@ -1319,6 +1340,10 @@
         item.setAttribute('aria-label', media.alt || media.getAttribute('aria-label') || 'Buka media galeri');
       });
       gallery.addEventListener('click', event => {
+        if (gallery.classList.contains('is-layout-editing')) {
+          event.preventDefault();
+          return;
+        }
         const item = event.target.closest('.item');
         if (!item || !gallery.contains(item) || !item.classList.contains('show')) return;
         const media = item.querySelector('img, video');
@@ -1540,7 +1565,8 @@
       applyGalleryFilter();
       loadUploadedGalleryItems()
         .then(applyGalleryFilter)
-        .catch(error => console.error('[GALLERY] Gagal memuat upload:', error));
+        .catch(error => console.error('[GALLERY] Gagal memuat upload:', error))
+        .finally(() => window.dispatchEvent(new Event('gallery:items-loaded')));
     });
 
     function showUploadForm() {
