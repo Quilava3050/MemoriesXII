@@ -209,15 +209,80 @@
     });
   };
 
+  const moveItem = (item, direction) => {
+    const category = activeCategory();
+    if (!isAuthorizedEditor || item.dataset.category !== category) return;
+
+    const order = [...(categoryOrders.get(category) || [])];
+    const currentIndex = order.indexOf(item.dataset.layoutId);
+    const targetIndex = currentIndex + direction;
+    if (currentIndex < 0 || targetIndex < 0 || targetIndex >= order.length) return;
+
+    [order[currentIndex], order[targetIndex]] = [order[targetIndex], order[currentIndex]];
+    applyCategoryOrder(category, order);
+    updateMoveControls(category);
+    editorHint.textContent = `Urutan ${categoryLabel(category)} berubah. Simpan untuk menerapkannya ke semua pengunjung.`;
+  };
+
+  const createMoveControls = item => {
+    const controls = document.createElement('div');
+    controls.className = 'gallery-layout-item-controls';
+    controls.hidden = true;
+
+    [
+      { direction: -1, label: 'Geser foto ke atas', text: '↑' },
+      { direction: 1, label: 'Geser foto ke bawah', text: '↓' }
+    ].forEach(({ direction, label, text }) => {
+      const button = document.createElement('button');
+      button.className = 'gallery-layout-move-button';
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      button.textContent = text;
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        moveItem(item, direction);
+      });
+      button.addEventListener('keydown', event => event.stopPropagation());
+      controls.appendChild(button);
+    });
+
+    item.appendChild(controls);
+    return controls;
+  };
+
+  const updateMoveControls = category => {
+    const touchInput = window.matchMedia('(pointer: coarse)').matches;
+    const hasSortableItems = isEditorCategory(category) && categoryItems(category).length > 0;
+    const items = [...gallery.querySelectorAll('.item')];
+    items.forEach(item => {
+      const sortable = isAuthorizedEditor && hasSortableItems && item.dataset.category === category;
+      let controls = item.querySelector('.gallery-layout-item-controls');
+      if (!controls && sortable) controls = createMoveControls(item);
+      if (!controls) return;
+
+      controls.hidden = !sortable;
+      item.draggable = sortable && !touchInput;
+      if (!sortable) return;
+
+      const order = categoryOrders.get(category) || [];
+      const index = order.indexOf(item.dataset.layoutId);
+      const [moveUpButton, moveDownButton] = controls.querySelectorAll('button');
+      moveUpButton.disabled = index <= 0;
+      moveDownButton.disabled = index < 0 || index >= order.length - 1;
+    });
+  };
+
   const refreshEditingState = () => {
     const category = activeCategory();
     const canEditCategory = isAuthorizedEditor && isEditorCategory(category) && categoryItems(category).length > 0;
     gallery.classList.toggle('is-layout-editing', canEditCategory);
     gallery.querySelectorAll('.item').forEach(item => {
       const sortable = canEditCategory && item.dataset.category === category;
-      item.draggable = sortable;
+      item.draggable = sortable && !window.matchMedia('(pointer: coarse)').matches;
       item.classList.toggle('layout-sortable', sortable);
     });
+    updateMoveControls(category);
     saveButton.disabled = !canEditCategory;
 
     if (!isAuthorizedEditor) {
@@ -227,7 +292,7 @@
     } else if (!categoryItems(category).length) {
       editorHint.textContent = 'Belum ada media pada kategori ini.';
     } else {
-      editorHint.textContent = `Seret kartu pada kategori ${categoryLabel(category)}, lalu simpan urutannya.`;
+      editorHint.textContent = `Atur urutan ${categoryLabel(category)} dengan tombol panah${window.matchMedia('(pointer: coarse)').matches ? '' : ' atau seret kartunya'}, lalu simpan.`;
     }
   };
 
@@ -359,7 +424,7 @@
   });
 
   filterButtons.forEach(button => {
-    button.addEventListener('click', refreshEditingState);
+    button.addEventListener('click', () => window.setTimeout(refreshEditingState, 0));
   });
 
   gallery.addEventListener('dragstart', event => {

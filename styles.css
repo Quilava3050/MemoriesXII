@@ -3323,6 +3323,47 @@
       cursor: grabbing;
     }
 
+    .gallery-layout-item-controls {
+      position: absolute;
+      z-index: 5;
+      top: 0.4rem;
+      right: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .gallery-layout-item-controls[hidden] {
+      display: none !important;
+    }
+
+    .gallery-layout-move-button {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(244, 202, 82, 0.8);
+      border-radius: 12px;
+      background: rgba(8, 13, 19, 0.88);
+      color: var(--accent);
+      font: inherit;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery-layout-move-button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .gallery-layout-move-button:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
     .gallery .item.is-layout-dragging {
       opacity: 0.38;
       transform: scale(0.97);
