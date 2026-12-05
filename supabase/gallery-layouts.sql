@@ -62,3 +62,4 @@ create policy "Editors can read their own allowlist entry"
 grant select on public.gallery_layouts to anon, authenticated;
 grant insert, update on public.gallery_layouts to authenticated;
 grant select on public.gallery_layout_editors to authenticated;
+grant select, insert, delete on public.gallery_layout_editors to service_role;
