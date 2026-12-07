@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://memories-classxii.vercel.app/sitemap.xml

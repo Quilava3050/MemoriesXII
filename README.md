@@ -69,7 +69,7 @@ Editor menggunakan Supabase Auth dan Row Level Security agar hanya email yang di
 ---
 
 > "Kenangan boleh berlalu, tapi persahabatan dan cerita kita akan selalu abadi di sini."
-   My Website https://memories-class-xii.vercel.app/
+   My Website https://memories-classxii.vercel.app/
 
 ---
 
